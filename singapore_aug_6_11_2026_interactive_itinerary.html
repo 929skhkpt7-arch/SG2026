@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Singapore + Malaysia Itinerary | Aug 6-11, 2026</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --ink: #24323a;
+      --muted: #667780;
+      --line: #d9e3de;
+      --paper: #fffaf0;
+      --card: #ffffff;
+      --green: #a9d08e;
+      --green-dark: #4f7f38;
+      --mint: #e7f6ea;
+      --cream: #fff3cf;
+      --peach: #ffe1d8;
+      --sky: #e8f2ff;
+      --rose: #ffeaf1;
+      --shadow: 0 14px 32px rgba(36, 50, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    header {
+      padding: 24px 18px 18px;
+      background:
+        linear-gradient(135deg, rgba(79,127,56,.92), rgba(12,108,96,.88)),
+        url("https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: white;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      max-width: 760px;
+      color: rgba(255,255,255,.88);
+      line-height: 1.45;
+    }
+
+    .trip-chip {
+      display: inline-grid;
+      gap: 4px;
+      min-width: 210px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 8px;
+      background: rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      font-size: 13px;
+    }
+
+    .trip-chip strong { font-size: 18px; color: #fff8ce; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .notice {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid #efc36b;
+      border-radius: 8px;
+      background: var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .notice .icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #ffe09a;
+      font-weight: 900;
+      color: #755200;
+    }
+
+    .notice h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .notice p {
+      margin: 0;
+      color: #5f5140;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .strategy-card {
+      margin-bottom: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .strategy-card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .strategy-grid div {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdf8;
+    }
+
+    .strategy-grid strong,
+    .strategy-grid span {
+      display: block;
+    }
+
+    .strategy-grid strong {
+      margin-bottom: 5px;
+      color: var(--green-dark);
+      font-size: 13px;
+    }
+
+    .strategy-grid span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .day-nav a,
+    .button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .day-nav a:hover,
+    .button:hover {
+      border-color: var(--green-dark);
+      background: var(--mint);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font: inherit;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .day-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .day-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px 14px;
+      background: var(--green);
+      border-bottom: 1px solid #8ab871;
+    }
+
+    .day-title h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .day-summary {
+      display: grid;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #fffdf6;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .day-summary strong {
+      color: var(--ink);
+    }
+
+    .reality-label {
+      display: inline-flex;
+      width: max-content;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--peach);
+      color: #8b3f24;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .commute-details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .commute-details summary {
+      padding: 8px 10px;
+      color: var(--green-dark);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .commute-details p {
+      margin: 0;
+      padding: 0 10px 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      padding: 9px 10px;
+      background: #f8fbf4;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    td {
+      padding: 9px 10px;
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    td.time {
+      width: 130px;
+      font-weight: 800;
+      color: #35513d;
+      white-space: nowrap;
+      background: #fbfdf8;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    tr.highlight td { background: var(--cream); }
+    tr.national td { background: var(--peach); }
+    tr.optional td { background: var(--sky); }
+    tr.rest td { background: #f4f5f5; color: #52606d; }
+
+    .footer-note {
+      margin: 16px 0 4px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .empty {
+      display: none;
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    tr.clickable {
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    tr.clickable:hover td {
+      background: #f7fff5;
+      box-shadow: inset 3px 0 0 var(--green-dark);
+    }
+
+    .plan-cell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .plan-text.done {
+      text-decoration: line-through;
+      color: #7b8a91;
+    }
+
+    .details-btn {
+      border: 1px solid #c7dcc5;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green-dark);
+      padding: 5px 9px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .details-btn:hover {
+      transform: translateY(-1px);
+      background: var(--mint);
+    }
+
+    .state-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #9d3159;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .mini-pill.done-pill {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f4f5f5;
+      color: #52606d;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .badge.priority-must-do {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+
+    .badge.priority-optional {
+      background: var(--sky);
+      color: #275b88;
+    }
+
+    .badge.priority-skip-if-tired {
+      background: var(--cream);
+      color: #806018;
+    }
+
+    .badge.commute-grab,
+    .badge.commute-taxi {
+      background: var(--rose);
+      color: #9d3159;
+    }
+
+    .badge.commute-long-distance-bus,
+    .badge.commute-flight,
+    .badge.commute-airport-transfer {
+      background: #ece7ff;
+      color: #5643a3;
+    }
+
+    .item-note {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .modal-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      padding: 18px;
+      background: rgba(19, 32, 38, .54);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-shell.open { display: flex; }
+
+    .modal {
+      width: min(900px, 100%);
+      max-height: min(86vh, 860px);
+      overflow: auto;
+      border-radius: 10px;
+      background: var(--card);
+      box-shadow: 0 24px 70px rgba(12, 24, 30, .28);
+      border: 1px solid rgba(255,255,255,.6);
+    }
+
+    .modal-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+      min-height: 260px;
+      background: #edf7ef;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 8px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 124px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--sky);
+    }
+
+    .gallery img:first-child {
+      grid-column: 1 / -1;
+      height: 180px;
+    }
+
+    .modal-summary {
+      padding: 18px;
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+
+    .modal-kicker {
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.05;
+    }
+
+    .modal p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 10px;
+      float: right;
+      margin: 10px 10px -46px 0;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 999px;
+      background: rgba(255,255,255,.94);
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .detail-box {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfdf8;
+    }
+
+    .detail-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--green-dark);
+    }
+
+    .map-preview {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef5f1;
+    }
+
+    .map-preview iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+
+    .map-caption {
+      padding: 9px 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal-action.primary {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #fff;
+    }
+
+    .modal-action.active {
+      background: var(--cream);
+      border-color: #efc36b;
+    }
+
+    .route-card {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .route-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 16px;
+      background: #f8fbf4;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .route-head h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .route-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .route-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .route-tab {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .route-tab[aria-selected="true"] {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      color: #fff;
+    }
+
+    .route-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .9fr);
+      min-height: 520px;
+    }
+
+    .daily-route-map {
+      min-height: 520px;
+      background: #edf7ef;
+      z-index: 1;
+    }
+
+    .route-panel {
+      padding: 14px;
+      border-left: 1px solid var(--line);
+      background: #fbfdf8;
+      overflow: auto;
+      max-height: 520px;
+    }
+
+    .route-panel-title {
+      margin-bottom: 10px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .route-stops {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .route-stops li {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .route-stop-name {
+      display: block;
+      font-weight: 900;
+    }
+
+    .route-stop-meta {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .route-mode {
+      display: inline-flex;
+      margin-top: 6px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .directions-title {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .route-directions {
+      display: grid;
+      gap: 9px;
+    }
+
+    .leg-card {
+      display: grid;
+      gap: 7px;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+    }
+
+    .leg-card:hover,
+    .leg-card.active {
+      border-color: var(--green-dark);
+      box-shadow: inset 3px 0 0 var(--green-dark), 0 8px 18px rgba(36, 50, 58, .08);
+      transform: translateY(-1px);
+    }
+
+    .leg-card strong {
+      color: var(--green-dark);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .leg-route {
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .leg-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .leg-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .leg-map-link {
+      width: max-content;
+      min-height: 30px;
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    .route-legend {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .route-legend strong {
+      color: var(--ink);
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 34px;
+      height: 0;
+      margin-right: 7px;
+      border-top: 4px solid var(--green-dark);
+      vertical-align: middle;
+    }
+
+    .legend-line.walk {
+      border-top-color: #2f80ed;
+      border-top-style: dotted;
+    }
+
+    .legend-line.transit {
+      border-top-color: #4f7f38;
+    }
+
+    .legend-line.driving {
+      border-top-color: #9d3159;
+      border-top-style: dashed;
+    }
+
+    .legend-line.selected {
+      border-top-color: #d94c38;
+      border-top-style: dashed;
+    }
+
+    .legend-dot {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      margin-right: 7px;
+      border-radius: 999px;
+      background: var(--green-dark);
+      vertical-align: middle;
+    }
+
+    .number-marker {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 7px 16px rgba(36, 50, 58, .28);
+    }
+
+    .route-arrow {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      color: var(--green-dark);
+      border: 1px solid rgba(36, 50, 58, .16);
+      box-shadow: 0 4px 10px rgba(36, 50, 58, .16);
+      font-size: 15px;
+      font-weight: 900;
+      transform-origin: center;
+    }
+
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .leaflet-popup-content strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .leaflet-popup-content a {
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .route-empty {
+      margin: 14px;
+    }
+
+    .route-disclaimer {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .strategy-grid { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr; }
+      main { padding: 12px; }
+      header { padding: 20px 12px 16px; }
+      .day-title { grid-template-columns: 1fr; }
+      td.time { width: 96px; }
+      th, td { font-size: 13px; padding: 8px; }
+      .plan-cell { grid-template-columns: 1fr; }
+      .details-btn { width: max-content; }
+      .modal-shell { padding: 10px; align-items: end; }
+      .modal { max-height: 92vh; }
+      .modal-hero { grid-template-columns: 1fr; }
+      .gallery img,
+      .gallery img:first-child { height: 128px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .map-preview iframe { height: 220px; }
+      .route-head { grid-template-columns: 1fr; }
+      .route-link { width: 100%; }
+      .route-layout { grid-template-columns: 1fr; }
+      .daily-route-map { min-height: 390px; }
+      .route-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        max-height: none;
+      }
+    }
+
+    @media print {
+      body { background: white; }
+      header, .toolbar, .notice .icon, .button, .details-btn, .modal-shell, .route-tabs, .route-link { display: none; }
+      main { max-width: none; padding: 0; }
+      .notice, .strategy-card, .day-card, .footer-note, .route-card { box-shadow: none; break-inside: avoid; }
+      .day-card { margin-bottom: 12px; }
+      .daily-route-map { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <h1>Singapore + Malaysia Itinerary</h1>
+        <p class="subtitle">A simple, easy-to-scan travel plan for August 6-11, 2026. Built around your latest spreadsheet, with Singapore National Day handled carefully.</p>
+      </div>
+      <div class="trip-chip">
+        <span>Hotel base</span>
+        <strong>Oxford Hotel</strong>
+        <span>PNR EGERRS</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <div class="icon">!</div>
+      <div>
+        <h2>Singapore National Day Plan</h2>
+        <p>August 9, 2026 is Singapore National Day, and NDP 2026 is at the National Stadium. Expect crowd controls, transport changes, and ride-hailing surge pricing around Kallang/Sports Hub. Sentosa is marked optional/booked-only on this day because you arrive back from KL around 2:00 AM.</p>
+      </div>
+    </section>
+
+    <section class="strategy-card" aria-labelledby="strategyTitle">
+      <h2 id="strategyTitle">Why This Route Works</h2>
+      <div class="strategy-grid">
+        <div><strong>Maximum but efficient</strong><span>Major places are kept, but grouped by zone so each day moves like a route instead of a random checklist.</span></div>
+        <div><strong>Heat and fatigue aware</strong><span>Outdoor photo stops lean earlier or later, while museums, malls, hawkers, and conservatories sit in hotter parts of the day.</span></div>
+        <div><strong>National Day protected</strong><span>August 9 avoids depending on Kallang/Sports Hub access unless ticketed, and Sentosa is clearly optional after the overnight KL bus.</span></div>
+        <div><strong>Airport and bus buffers</strong><span>KL coach points, Changi T4 transfer, and Cebu Pacific timing are preserved with explicit verification notes.</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <nav class="day-nav" id="dayNav"></nav>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search: KL, National Day, Zoo, Sentosa, Jewel, food..." />
+        <button class="button" id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="grid" id="itinerary"></section>
+    <div class="empty" id="empty">No matching itinerary items. Try a different search.</div>
+
+    <section class="route-card" aria-labelledby="routeTitle">
+      <div class="route-head">
+        <div>
+          <h2 id="routeTitle">Daily Route Map</h2>
+          <p>Select a day to view numbered stops and suggested travel route.</p>
+        </div>
+        <a class="modal-action primary route-link" id="routeMapsLink" target="_blank" rel="noopener">View full route in Google Maps</a>
+      </div>
+      <div class="route-tabs" id="routeTabs" role="tablist" aria-label="Daily route map selector"></div>
+      <div class="route-layout">
+        <div id="dailyRouteMap" class="daily-route-map" aria-label="Daily route map"></div>
+        <aside class="route-panel" aria-label="Route notes">
+          <div class="route-panel-title">Stops & transport</div>
+          <ol class="route-stops" id="routeStops"></ol>
+          <div class="route-panel-title directions-title">Point-to-Point Directions</div>
+          <div class="route-directions" id="routeDirections"></div>
+          <div class="route-legend">
+            <strong>Legend</strong>
+            <span><i class="legend-line walk"></i> Walking / pedestrian path</span>
+            <span><i class="legend-line transit"></i> MRT, bus, monorail, or airport transfer</span>
+            <span><i class="legend-line driving"></i> Grab, taxi, coach, or road transfer</span>
+            <span><i class="legend-line selected"></i> Selected route segment</span>
+            <span><i class="legend-dot"></i> Numbered stop marker</span>
+            <span>All route lines are traced with intermediate coordinates and arrows. Transit routes are planning corridors when exact public-transport geometry is unavailable.</span>
+          </div>
+          <p class="route-disclaimer">Route lines are traced planning guides based on available route geometry or manually approximated paths. Use Google Maps on the travel day for live traffic, transit schedules, closures, and exact step-by-step directions.</p>
+        </aside>
+      </div>
+      <div class="empty route-empty" id="routeEmpty">No route data yet for this day.</div>
+    </section>
+
+    <section class="footer-note">
+      <strong>Reminder:</strong> Verify the exact KL bus bay at Grantral Mall @ Tai Seng, Malaysia entry requirements, attraction hours/tickets, Changi T4 timing, and baggage allowance before travel.
+    </section>
+  </main>
+
+  <div class="modal-shell" id="detailsModal" role="presentation">
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription" tabindex="-1">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close details">×</button>
+      <div class="modal-hero">
+        <div class="gallery" id="modalGallery" aria-label="Place photos"></div>
+        <div class="modal-summary">
+          <div class="modal-kicker" id="modalKicker">Itinerary detail</div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDescription"></p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-box"><strong>Duration</strong><span id="modalDuration"></span></div>
+          <div class="detail-box"><strong>Cost / Tickets</strong><span id="modalCost"></span></div>
+          <div class="detail-box"><strong>Hours</strong><span id="modalHours"></span></div>
+          <div class="detail-box"><strong>Travel tip</strong><span id="modalTip"></span></div>
+        </div>
+        <div class="map-preview">
+          <iframe id="modalMap" title="Map preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-caption">Map preview is embedded here for quick orientation. Use the button below for full directions.</div>
+        </div>
+        <div class="modal-actions">
+          <a class="modal-action primary" id="modalMaps" target="_blank" rel="noopener">Open Google Maps</a>
+          <button class="modal-action" id="favoriteBtn" type="button">Add to favorites</button>
+          <button class="modal-action" id="doneBtn" type="button">Mark as done</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const item = (time, plan, location, zone, commuteToNext, priority, note) => ({
+      time,
+      plan,
+      location,
+      zone,
+      commuteToNext,
+      priority,
+      note
+    });
+
+    const days = [
+      {
+        id: "day0",
+        title: "Day 0: Aug 6, 2026 Thursday",
+        tag: "Departure",
+        reality: "Travel day",
+        strategy: "Keep this simple: protect airport buffer, buy food before boarding, and avoid baggage surprises because Cebu Pacific has no free checked baggage.",
+        commuteNotes: "Home to NAIA Terminal 3 by car/Grab. Build extra Manila traffic buffer.",
+        photoNote: "No sightseeing target; focus on documents and airport timing.",
+        rows: [
+          item("4:00 PM", "Final packing, documents, SG Arrival Card check, and carry-on weight check", "Hotel/home base Manila", "Departure prep", "Grab/car to NAIA Terminal 3", "Must-do", "Keep liquids and carry-on weight airline-compliant."),
+          item("4:30 PM", "Travel to NAIA Terminal 3", "NAIA Terminal 3", "Airport", "Walk inside terminal", "Must-do", "Leave early enough for Manila traffic."),
+          item("5:15 PM", "Cebu Pacific check-in, travel tax, immigration, and security", "NAIA Terminal 3", "Airport", "Walk airside", "Must-do", "PNR EGERRS; no free checked baggage and no included meal."),
+          item("6:30 PM", "Dinner / buy snacks and water after security", "NAIA Terminal 3", "Airport", "Walk to gate", "Must-do", "Buy food because Cebu Pacific meal is not included."),
+          item("7:30 PM", "Board Cebu Pacific 5J803", "NAIA Terminal 3", "Airport", "Flight", "Must-do", "Be at gate early."),
+          item("8:15 PM", "Flight from Manila to Singapore", "Cebu Pacific 5J803", "Flight", "Airport transfer on arrival", "Must-do", "Arrives after midnight at Changi T4.")
+        ]
+      },
+      {
+        id: "day1",
+        title: "Day 1: Aug 7, 2026 Friday",
+        tag: "Singapore Icons",
+        reality: "Reality Check: ambitious after a 12:10 AM arrival",
+        strategy: "This day starts near Oxford Hotel in Bras Basah/Civic District, then moves one-way toward Marina Bay and Gardens by the Bay. It avoids jumping back to Bugis until the late-night bus pickup area.",
+        commuteNotes: "Mostly walkable in the morning; use MRT/taxi between Civic District, Marina Bay, Lau Pa Sat, and Grantral Mall @ Tai Seng if rain or fatigue hits.",
+        photoNote: "Civic facades work well late morning; Marina Barrage and Supertree Grove are best near sunset/evening.",
+        rows: [
+          item("12:10 AM", "Arrive at Singapore Changi Airport Terminal 4", "Changi Airport Terminal 4", "Changi", "Walk to ATM / arrivals", "Must-do", "Late arrival; keep this airport sequence slow and safe."),
+          item("12:25 AM", "Withdraw cash at UOB ATM if needed", "UOB ATM at Changi", "Changi", "Walk to ride-hailing pickup", "Optional", "Small cash is useful for hawkers and backup."),
+          item("12:45 AM", "Book Grab; follow signs for ride-hailing pickup", "Changi Airport Terminal 4", "Changi", "Grab to Oxford Hotel", "Must-do", "MRT is not practical after midnight."),
+          item("1:30 AM", "Check in at Oxford Hotel Singapore", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Sleep", "Must-do", "Confirm late check-in with hotel before travel."),
+          item("8:30 AM", "Wake up, prep, and pack light day bag", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Walk", "Must-do", "Start slightly later because of the midnight arrival."),
+          item("9:15 AM", "National Museum of Singapore - exterior/interior quick visit", "National Museum of Singapore", "Civic District / Bras Basah", "Walk", "Must-do", "Indoor AC first stop; good if weather is humid."),
+          item("10:15 AM", "CHIJMES Hall - explore and photo ops", "CHIJMES", "City Hall", "Walk", "Must-do", "Short heritage stop near hotel/Civic route."),
+          item("10:45 AM", "National Gallery Singapore - explore and photo ops", "National Gallery Singapore", "Civic District", "Walk", "Must-do", "Keep visit focused so the Marina Bay block stays realistic."),
+          item("11:45 AM", "Old Hill Street Police Station photo ops", "Old Hill Street Police Station", "Civic District", "Walk / short MRT", "Must-do", "Shoot from across the road for the full facade."),
+          item("12:15 PM", "Ya Kun Kaya Toast at Raffles Place or nearby lunch fallback", "Ya Kun Kaya Toast Raffles Place", "Raffles Place", "Walk", "Must-do", "Late breakfast/light lunch before waterfront photos."),
+          item("1:00 PM", "Merlion Park photo ops", "Merlion Park", "Marina Bay", "Walk / MRT", "Must-do", "Classic skyline photos; midday is hotter, keep it efficient."),
+          item("1:45 PM", "Lau Pa Sat snack or early satay scouting", "Lau Pa Sat", "CBD", "MRT/train", "Optional", "Use as food/rest buffer if lunch was light."),
+          item("3:00 PM", "Flower Dome and Cloud Forest", "Flower Dome and Cloud Forest", "Gardens by the Bay", "Walk", "Must-do", "Ticketed indoor block during afternoon heat/rain risk."),
+          item("5:15 PM", "Explore Marina Bay Sands area: Waterlily Pond, Dragonfly Lake, escalator and overpass", "Marina Bay Sands", "Marina Bay", "Walk / short taxi", "Must-do", "Efficient connector from Gardens to MBS."),
+          item("6:15 PM", "Marina Barrage sunset", "Marina Barrage", "Marina Bay", "Taxi/Grab", "Optional", "Skip if tired or if weather is poor; taxi saves time."),
+          item("7:15 PM", "Dinner at Lau Pa Sat", "Lau Pa Sat", "CBD", "MRT/train / taxi", "Must-do", "Good dinner before light show and bus night."),
+          item("8:15 PM", "Garden Rhapsody light show at Supertree Grove", "Garden Rhapsody", "Gardens by the Bay", "MRT/train / taxi", "Must-do", "Verify 2026 showtime; arrive early."),
+          item("9:15 PM", "Return to Oxford Hotel for shower, repack, and KL bus bag", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Grab/taxi to pickup point", "Must-do", "Protect rest before overnight bus."),
+          item("11:15 PM", "Go to Grantral Mall @ Tai Seng bus pickup point", "Grantral Mall @ Tai Seng", "Tai Seng / MacPherson", "Long-distance bus", "Must-do", "Pickup is at/near Grantral Mall @ MacPherson, 601 MacPherson Road. Verify exact bus bay/operator instructions.")
+        ]
+      },
+      {
+        id: "day2",
+        title: "Day 2: Aug 8, 2026 Saturday",
+        tag: "Kuala Lumpur",
+        reality: "Reality Check: very packed cross-border day",
+        strategy: "This keeps KL as a practical loop: bus arrival at Berjaya Times Square, farthest Genting/Awana first, Batu Caves on the way back, KLCC midday, Chinatown/Merdeka walking loop in the afternoon, then Jalan Alor near the return bus.",
+        commuteNotes: "Use Grab/taxi for all long KL transfers. Public transport would save money but burns too much time for this route.",
+        photoNote: "Batu Caves is best before late heat; Petronas/Saloma gets a second night-photo slot before dinner.",
+        rows: [
+          item("12:30 AM", "Bus from Singapore to Kuala Lumpur", "Grantral Mall @ Tai Seng", "Singapore to KL", "Long-distance bus", "Must-do", "Pickup is Grantral Mall @ Tai Seng. Verify exact bus bay and border requirements before travel."),
+          item("5:30 AM", "Arrive in KL at Berjaya Times Square", "Berjaya Times Square Kuala Lumpur", "Bukit Bintang", "Grab/taxi", "Must-do", "Verify final drop-off point with bus operator."),
+          item("5:45 AM", "Taxi/e-hailing to Awana Cable Car Base Station", "Berjaya Times Square Kuala Lumpur", "Bukit Bintang", "Grab/taxi to Awana", "Must-do", "Use e-hailing to protect the schedule."),
+          item("7:00 AM", "Ride Genting Highlands / Awana Cable Car", "Awana Cable Car", "Genting Highlands", "Cable car / walk", "Must-do", "Check weather and cable car operations before committing."),
+          item("7:30 AM", "Stop at Chin Swee Station and explore Chin Swee Cave Temples", "Chin Swee Cave Temples", "Genting Highlands", "Cable car + Grab/taxi", "Must-do", "Keep this focused; it is beautiful but time-sensitive."),
+          item("8:30 AM", "Breakfast at Pauline's or Lao Pa Sat Awana SkyCentral", "Awana SkyCentral", "Genting Highlands", "Grab/taxi to Batu Caves", "Must-do", "Eat before the long transfer down."),
+          item("9:45 AM", "Taxi/e-hailing to Batu Caves", "Awana SkyCentral", "Genting Highlands", "Grab/taxi", "Must-do", "Expect about 60-75 minutes depending on traffic."),
+          item("10:50 AM", "Explore Batu Caves", "Batu Caves", "Batu Caves", "Grab/taxi", "Must-do", "Dress respectfully and prepare for stairs/heat."),
+          item("12:05 PM", "Taxi/e-hailing to Kampung Baru / KLCC lunch area", "Batu Caves", "Batu Caves", "Grab/taxi", "Must-do", "This is faster than stitching trains together."),
+          item("12:45 PM", "Lunch at Nasi Lemak Wanjo Kampung Baru or Sin Kiew Yee Shin Kee Beef Noodles", "Kampung Baru / KL lunch area", "KLCC / Kampung Baru", "Walk / short Grab", "Must-do", "Choose one based on queue and traffic."),
+          item("1:45 PM", "KLCC Park, Petronas Towers, and Saloma Link Bridge photo ops", "Petronas Twin Towers / KLCC Park / Saloma Link Bridge", "KLCC", "Grab/taxi", "Must-do", "Daytime tower photos plus Saloma connector."),
+          item("2:45 PM", "Taxi/e-hailing to Chinatown Kuala Lumpur", "Chinatown Kuala Lumpur", "Chinatown / Pasar Seni", "Walk", "Must-do", "Start the compact walking loop here."),
+          item("3:00 PM", "Explore Chinatown and Petaling Street area", "Chinatown Kuala Lumpur", "Chinatown / Pasar Seni", "Walk", "Must-do", "Keep browsing controlled so you reach Merdeka before evening."),
+          item("3:20 PM", "Sri Maha Mariamman Temple", "Sri Maha Mariamman Temple", "Chinatown / Pasar Seni", "Walk", "Must-do", "Short respectful temple stop."),
+          item("3:40 PM", "Petaling Street Art / Kwai Chai Hong", "Kwai Chai Hong", "Chinatown / Pasar Seni", "Walk", "Must-do", "Mural/photo lane."),
+          item("4:10 PM", "Central Market", "Central Market Kuala Lumpur", "Chinatown / Pasar Seni", "Walk", "Must-do", "Indoor heat/rain break and souvenir option."),
+          item("4:50 PM", "KL Gallery", "KL City Gallery", "Merdeka Square", "Walk", "Optional", "Short stop; skip if you need more buffer."),
+          item("5:15 PM", "River of Life", "River of Life", "Masjid Jamek", "Walk", "Must-do", "Good late-afternoon city view."),
+          item("5:40 PM", "Independence Square, Sultan Abdul Samad Building, and Merdeka Square", "Merdeka Square", "Merdeka Square", "Walk / short Grab", "Must-do", "Historic architecture cluster."),
+          item("6:20 PM", "Mydin Sinar Kota / rest buffer", "Mydin Sinar Kota", "Masjid Jamek / Chinatown edge", "Grab/taxi", "Skip if tired", "Use this as restroom, snacks, or buffer. Skip if behind schedule."),
+          item("7:05 PM", "Back to Petronas Towers and Saloma Link Bridge for night photo ops", "Petronas Twin Towers / Saloma Link Bridge", "KLCC", "Grab/taxi", "Optional", "Only do this if traffic and energy are okay."),
+          item("7:50 PM", "Jalan Alor Food Street dinner; try Papa Kanafa", "Jalan Alor Food Street", "Bukit Bintang", "Walk", "Must-do", "Dinner is close to Berjaya Times Square."),
+          item("8:35 PM", "Walk to Berjaya Times Square and buffer for boarding", "Berjaya Times Square Kuala Lumpur", "Bukit Bintang", "Long-distance bus", "Must-do", "Protect return bus timing; verify platform/operator point."),
+          item("9:00 PM", "Bus from KL to Singapore", "Berjaya Times Square Kuala Lumpur", "KL to Singapore", "Long-distance bus", "Must-do", "Keep passport and ticket ready.")
+        ]
+      },
+      {
+        id: "day3",
+        title: "Day 3: Aug 9, 2026 Sunday - Singapore National Day",
+        tag: "National Day",
+        reality: "Reality Check: recovery day after overnight KL bus",
+        strategy: "This day stays central and avoids tight evening transfers around National Day crowds. Sentosa has been moved to Day 4 so this can work as a real recovery day after the overnight KL bus.",
+        commuteNotes: "Use MRT/bus for central hops; avoid Kallang/Sports Hub unless ticketed. Check National Day transport advisories before leaving the hotel.",
+        photoNote: "Fort Canning and Old Hill work best earlier; Kampong Glam is good late afternoon. Avoid chasing fireworks crowds unless planned.",
+        rows: [
+          item("2:00 AM", "Arrive in Singapore from KL bus", "Singapore bus arrival point", "Singapore arrival", "Grab/taxi to hotel", "Must-do", "Exact drop-off depends on coach operator; verify before travel."),
+          item("2:30 AM", "Lights out at hotel", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Sleep", "Must-do", "Recovery matters today."),
+          item("10:00 AM", "Late wake-up and quick prep after KL overnight bus", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Walk", "Must-do", "Do not force an early start."),
+          item("10:45 AM", "Fort Canning Tree Tunnel", "Fort Canning Tree Tunnel", "Fort Canning", "Walk", "Must-do", "Near the hotel and efficient for a recovery morning."),
+          item("11:20 AM", "Old Hill Street Police Station photo ops", "Old Hill Street Police Station", "Civic District", "MRT/train or bus", "Must-do", "Short walk/photo stop from Fort Canning."),
+          item("12:00 PM", "Chinatown heritage walk", "Chinatown Singapore", "Chinatown", "Walk", "Must-do", "Move south before lunch; avoid Kallang event zones."),
+          item("12:30 PM", "Brunch at Maxwell Food Centre", "Maxwell Food Centre", "Chinatown / Tanjong Pagar", "MRT/train", "Must-do", "Good recovery meal after overnight bus."),
+          item("1:45 PM", "Little India quick culture walk", "Little India", "Little India", "Bus / MRT", "Must-do", "Keep it compact because Mustafa is saved for Day 4."),
+          item("2:45 PM", "Haji Lane, Sultan Mosque, Arab Street, and Kampong Glam", "Haji Lane / Sultan Mosque / Arab Street / Kampong Glam", "Kampong Glam", "Walk / bus", "Must-do", "Nearby cluster; good photos and cafes."),
+          item("4:00 PM", "Hotel reset / check National Day crowd and transport advisories", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT/train or taxi", "Must-do", "Rest here instead of forcing Sentosa today."),
+          item("5:30 PM", "Early dinner near Bugis, Kampong Glam, or hotel", "Bugis / Kampong Glam / Oxford Hotel area", "Flexible", "Walk / bus", "Must-do", "Stay central and flexible around National Day crowd controls."),
+          item("8:30 PM", "National Day evening: watch broadcast/atmosphere; avoid National Stadium/Kallang unless ticketed", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Walk / rest", "Must-do", "Do not rely on easy Kallang access without confirmed tickets."),
+          item("9:30 PM", "Back to hotel before late crowd surge", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Rest", "Must-do", "Protect tomorrow's public-holiday zoo/shopping day."),
+          item("10:00 PM", "Lights out", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Sleep", "Must-do", "Early-ish night.")
+        ]
+      },
+      {
+        id: "day4",
+        title: "Day 4: Aug 10, 2026 Monday - National Day observed holiday",
+        tag: "Sentosa",
+        reality: "Reality Check: packed public-holiday Sentosa day",
+        strategy: "This is now the dedicated Sentosa day, which is much better than squeezing Sentosa into National Day after the KL overnight bus. Start with Universal Studios, then move through Resorts World Sentosa attractions in a compact walking route.",
+        commuteNotes: "Use MRT to HarbourFront, then Sentosa Express or Grab if tired. Book Universal Studios, Oceanarium/Aquarium, and Skyline Luge ahead because August 10 is the observed National Day holiday.",
+        photoNote: "Universal Studios globe is best early before peak crowds; Sensoryscape and Sentosa evening areas are better after sunset.",
+        rows: [
+          item("7:30 AM", "Breakfast from 7-Eleven or inside hotel room", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT/train or Grab", "Must-do", "Eat before entering Sentosa; theme park food is pricier."),
+          item("8:15 AM", "Travel to Sentosa / Resorts World Sentosa", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT to HarbourFront + Sentosa Express", "Must-do", "Go early because this is an observed public holiday."),
+          item("9:15 AM", "Universal Studios Singapore", "Universal Studios Singapore", "Sentosa / Resorts World", "Walk", "Must-do", "Book ahead. Prioritize must-ride attractions first, then photos."),
+          item("12:30 PM", "Lunch inside Universal Studios or Resorts World Sentosa", "Universal Studios Singapore / Resorts World Sentosa", "Sentosa / Resorts World", "Walk", "Must-do", "Use this as a heat and crowd reset."),
+          item("1:30 PM", "Continue Universal Studios Singapore or exit for globe/photo stop", "Universal Studios Singapore", "Sentosa / Resorts World", "Walk", "Must-do", "Keep this flexible depending on queues."),
+          item("3:30 PM", "S.E.A. Aquarium / Singapore Oceanarium", "S.E.A. Aquarium / Singapore Oceanarium", "Sentosa / Resorts World", "Walk", "Must-do", "Indoor attraction after the hotter theme-park block; verify 2026 naming/hours."),
+          item("5:00 PM", "Harry Potter: Visions of Magic if available and ticketed", "Harry Potter: Visions of Magic", "Sentosa / Resorts World", "Walk", "Optional", "Do this only if operating in 2026 and tickets fit the schedule."),
+          item("6:15 PM", "Sentosa Sensoryscape golden-hour/evening walk", "Sensoryscape", "Sentosa", "Walk / monorail", "Must-do", "Good lower-cost evening transition."),
+          item("7:00 PM", "Skyline Luge", "Skyline Luge Singapore", "Sentosa", "Walk / monorail", "Optional", "Book ahead; skip if queues are too long or feet are done."),
+          item("8:15 PM", "Dinner at VivoCity, Resorts World, or Sentosa", "VivoCity / Resorts World Sentosa", "HarbourFront / Sentosa", "MRT/train or Grab", "Must-do", "VivoCity gives the easiest return route."),
+          item("9:30 PM", "Back to hotel and repack", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT/train or Grab", "Must-do", "Repack carefully for no free checked baggage."),
+          item("10:15 PM", "Lights out", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Sleep", "Must-do", "Early enough for departure-day airport buffer.")
+        ]
+      },
+      {
+        id: "day5",
+        title: "Day 5: Aug 11, 2026 Tuesday",
+        tag: "Departure",
+        reality: "Airport-buffer day",
+        strategy: "Keep the morning light, check out, then move east to Jewel before transferring to Terminal 4. The route avoids returning to the city and protects the 6:10 PM international departure.",
+        commuteNotes: "Use MRT/taxi to Changi depending on luggage. Jewel is not inside T4, so leave time for the T4 transfer.",
+        photoNote: "Rain Vortex is the final photo stop; do not wait for a late light show because the flight departs at 6:10 PM.",
+        rows: [
+          item("8:00 AM", "Final packing and carry-on weight check", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Walk", "Must-do", "No free checked baggage; check liquids and snacks."),
+          item("9:00 AM", "Breakfast near hotel or light convenience-store meal", "Oxford Hotel Singapore", "Bras Basah / Bugis", "Walk", "Must-do", "Keep it easy and close."),
+          item("10:15 AM", "Last-minute Bugis/nearby errand only if needed", "Bugis Street / Bras Basah", "Bugis", "Walk", "Optional", "Skip if packing is not done."),
+          item("11:00 AM", "Hotel checkout", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT/train or taxi", "Must-do", "Ask hotel about luggage hold only if needed briefly."),
+          item("12:00 PM", "Travel to Jewel Changi Airport", "Oxford Hotel Singapore", "Bras Basah / Bugis", "MRT/train / taxi", "Must-do", "Leave the city early; no backtracking."),
+          item("1:00 PM", "Jewel Changi Airport and Rain Vortex", "Jewel Changi Airport / Rain Vortex", "Changi", "Airport transfer", "Must-do", "Final photo stop and airport mall time."),
+          item("2:20 PM", "Early dinner / airport meal", "Jewel Changi Airport", "Changi", "Airport transfer to T4", "Must-do", "Eat before T4 check-in in case food options are limited."),
+          item("3:10 PM", "Transfer to Changi Terminal 4 and check in for Cebu Pacific 5J806", "Changi Terminal 4", "Changi", "Airport security / immigration", "Must-do", "Arrive around 3 hours before international departure."),
+          item("5:35 PM", "Board return flight", "Changi Terminal 4", "Changi", "Flight", "Must-do", "Be at gate early."),
+          item("6:10 PM", "Flight from Singapore to Manila", "Cebu Pacific 5J806", "Flight", "Flight", "Must-do", "All times local."),
+          item("10:15 PM", "Arrive at NAIA Terminal 3", "NAIA Terminal 3", "Manila", "Arrival transfer", "Must-do", "Trip ends.")
+        ]
+      }
+    ];
+
+    const maps = place => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+    const mapEmbed = place => `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+    const photoFallback = label => `https://placehold.co/900x560/png?text=${encodeURIComponent(label)}`;
+    const photo = (label, seed = 1) => {
+      const tags = String(label).toLowerCase().replace(/[^a-z0-9]+/g, ",").replace(/^,|,$/g, "");
+      return `https://loremflickr.com/900/560/${tags || "travel"}?lock=${seed}`;
+    };
+    const detail = (title, description, duration, cost, hours, tip, query = title) => ({
+      title,
+      description,
+      mapsUrl: maps(query),
+      mapEmbedUrl: mapEmbed(query),
+      photos: [photo(query, 11), photo(`${query} landmark`, 22), photo(`${query} travel`, 33)],
+      duration,
+      cost,
+      hours,
+      tip
+    });
+
+    const placeDetails = {
+      "NAIA Terminal 3": detail("NAIA Terminal 3", "Manila's Terminal 3, used by Cebu Pacific for this flight.", "2.5-3 hours before flight", "Airport meals and fees vary", "Open 24 hours", "Arrive early for check-in, travel tax, immigration, and carry-on checks.", "NAIA Terminal 3 Manila"),
+      "Cebu Pacific": detail("Cebu Pacific Flight", "Your Manila-Singapore and Singapore-Manila flights are Cebu Pacific economy flights with no included meal or checked baggage.", "Flight-dependent", "Meals/bags extra if added", "Check airline app", "Bring snacks, confirm baggage allowance, and complete online check-in when available.", "Cebu Pacific Manila Singapore"),
+      "Changi Airport Terminal 4": detail("Singapore Changi Airport Terminal 4", "Changi's Terminal 4 handles selected regional flights and has dedicated ride-hailing pickup areas.", "45-75 minutes after landing", "Grab/taxi usually SGD 25-45 late night", "Open 24 hours", "After midnight, use Grab/taxi. Follow Terminal 4 ride-hailing pickup signs after immigration and baggage.", "Singapore Changi Airport Terminal 4"),
+      "Changi Terminal 4": detail("Singapore Changi Airport Terminal 4", "Terminal 4 for your Cebu Pacific departure back to Manila.", "2.5-3 hours before flight", "Airport costs vary", "Open 24 hours", "Be at T4 by about 3:10 PM for the 6:10 PM international flight.", "Singapore Changi Airport Terminal 4"),
+      "UOB ATM": detail("UOB ATM at Changi", "Airport ATM stop for withdrawing Singapore dollars right after arrival.", "5-10 minutes", "Bank fees may apply", "Usually available 24 hours", "Withdraw only what you need for hawkers, small shops, and backup cash.", "UOB ATM Changi Airport Terminal 4"),
+      "Oxford Hotel Singapore": detail("Oxford Hotel Singapore", "Compact hotel base near Bras Basah/Bugis, useful for walking to museums, Bugis, CHIJMES, and MRT links.", "Hotel base", "Paid hotel booking", "Check-in commonly 2:00-3:00 PM; late arrival depends on booking", "Message the hotel about after-midnight arrival and keep the booking confirmation handy.", "Oxford Hotel Singapore"),
+      "Merlion Park": detail("Merlion Park", "Singapore's classic waterfront photo spot with Marina Bay Sands and skyline views.", "30-45 minutes", "Free", "Open 24 hours", "Morning is best for softer light and fewer crowds; keep bags close in busy areas.", "Merlion Park Singapore"),
+      "Ya Kun Kaya Toast": detail("Ya Kun Kaya Toast Raffles Place", "A convenient local breakfast stop for kaya toast, soft-boiled eggs, and kopi.", "30-40 minutes", "SGD 5-10", "Verify outlet hours for 2026", "Order a set meal if you want the classic kaya toast experience quickly.", "Ya Kun Kaya Toast Raffles Place Singapore"),
+      "National Gallery Singapore": detail("National Gallery Singapore", "Major art museum inside the former Supreme Court and City Hall buildings.", "60-90 minutes", "Ticketed; verify 2026 pricing", "Usually daytime museum hours; verify before travel", "Good rainy-day stop and a calm break between outdoor photo spots.", "National Gallery Singapore"),
+      "Old Hill Street Police Station": detail("Old Hill Street Police Station", "Colorful heritage building famous for its rainbow window facade.", "10-20 minutes", "Free exterior photos", "Exterior view open anytime", "Use the pedestrian crossings and shoot from across the road for the full facade.", "Old Hill Street Police Station Singapore"),
+      "CHIJMES": detail("CHIJMES", "Restored convent complex with a photogenic chapel facade, dining, and courtyards.", "20-40 minutes", "Free to explore; dining extra", "Public areas generally accessible; restaurants vary", "Works well as a short photo stop between City Hall and Bras Basah.", "CHIJMES Singapore"),
+      "National Museum of Singapore": detail("National Museum of Singapore", "Singapore's oldest museum, useful for culture, history, and air-conditioned recovery time.", "60-90 minutes", "Ticketed; verify 2026 pricing", "Usually daytime museum hours; verify before travel", "If time is tight, focus on permanent history galleries and photo-friendly architecture.", "National Museum of Singapore"),
+      "Bugis Street": detail("Bugis Street", "Busy shopping area for souvenirs, snacks, clothes, and bargain finds.", "45-90 minutes", "Free to enter; shopping varies", "Shop hours vary, many open afternoon/evening", "Keep small cash handy and compare prices before buying pasalubong.", "Bugis Street Singapore"),
+      "Albert Centre Market and Food Centre": detail("Albert Centre Market and Food Centre", "Practical hawker centre near Bugis for affordable local meals.", "45-60 minutes", "SGD 5-12 per meal", "Stall hours vary", "Great for a quick lunch before heading to Gardens by the Bay.", "Albert Centre Market and Food Centre Singapore"),
+      "Gardens by the Bay": detail("Gardens by the Bay", "Large garden district beside Marina Bay with outdoor gardens and ticketed cooled conservatories.", "2-4 hours", "Outdoor areas free; conservatories ticketed", "Outdoor gardens open late; conservatories vary", "Use Bayfront MRT or taxi if tired. Bring water and expect lots of walking.", "Gardens by the Bay Singapore"),
+      "Flower Dome": detail("Flower Dome", "A cooled conservatory featuring themed floral displays from around the world.", "45-75 minutes", "Ticketed; verify 2026 pricing", "Verify 2026 opening hours", "Pair with Cloud Forest in one timed visit to reduce walking back and forth.", "Flower Dome Gardens by the Bay"),
+      "Cloud Forest": detail("Cloud Forest", "Misty indoor conservatory known for its tall waterfall and elevated walkways.", "45-75 minutes", "Ticketed; verify 2026 pricing", "Verify 2026 opening hours", "Visit before evening light shows so you still have energy for Marina Bay.", "Cloud Forest Singapore"),
+      "Marina Bay Sands": detail("Marina Bay Sands", "Iconic integrated resort, mall, waterfront promenade, and skyline photo area.", "45-90 minutes", "Free to explore public areas; attractions extra", "Mall hours vary", "Use the overpass/escalator route toward Gardens by the Bay for good views.", "Marina Bay Sands Singapore"),
+      "Marina Barrage": detail("Marina Barrage", "Open waterfront rooftop and dam area with sunset skyline views.", "45-60 minutes", "Free", "Outdoor public areas generally open; verify access", "Best as a sunset stop, but ride-hailing may be easier if feet are tired.", "Marina Barrage Singapore"),
+      "Lau Pa Sat": detail("Lau Pa Sat", "Historic hawker centre in the CBD, popular for satay and quick dinner options.", "45-75 minutes", "SGD 8-20", "Many stalls open into evening; verify", "Expect queues at peak dinner. Satay Street usually feels liveliest at night.", "Lau Pa Sat Singapore"),
+      "Garden Rhapsody": detail("Garden Rhapsody", "Free evening light and music show at the Supertree Grove.", "15-30 minutes", "Free", "Showtimes can change; verify 2026 schedule", "Arrive 15 minutes early and stand back for wider photos.", "Garden Rhapsody Supertree Grove Singapore"),
+      "Grantral Mall @ Tai Seng": detail("Grantral Mall @ Tai Seng", "Singapore-to-KL coach pickup area at Grantral Mall @ MacPherson, near Tai Seng MRT.", "30-45 minutes before bus", "Bus ticket prepaid; MRT/taxi/Grab extra", "Depends on bus operator", "Use Tai Seng MRT or Grab from Oxford Hotel. Verify the exact bus bay/operator instructions before travel.", "Grantral Mall MacPherson Singapore"),
+      "Kuala Lumpur": detail("Kuala Lumpur Day Trip", "A very full cross-border day covering Genting, Batu Caves, KLCC, Chinatown, and Jalan Alor.", "All day", "High variable cost: bus, e-hailing, food, tickets", "Border and traffic times vary", "Keep passports, printed bookings, and mobile data ready. Build patience into every transfer.", "Kuala Lumpur Malaysia"),
+      "Berjaya Times Square": detail("Berjaya Times Square Kuala Lumpur", "Large mall and coach drop-off landmark in Bukit Bintang.", "15-30 minutes", "Free to enter", "Mall hours vary", "Use this as the KL anchor point for bus arrival/departure and e-hailing pickup.", "Berjaya Times Square Kuala Lumpur"),
+      "Awana Cable Car": detail("Genting Highlands / Awana Cable Car", "Scenic cable car route from Awana SkyCentral up to Genting Highlands.", "45-75 minutes including queues", "Ticketed; verify 2026 pricing", "Operating hours vary; verify", "Go early to avoid queues and check weather before committing to the ride.", "Awana SkyWay Genting Highlands"),
+      "Genting Highlands": detail("Genting Highlands", "Hill resort area above Kuala Lumpur with cooler weather, malls, and attractions.", "1-2 hours in this itinerary", "Costs vary by attraction", "Varies by attraction", "Because the day is packed, treat Genting as cable car plus Chin Swee only.", "Genting Highlands Malaysia"),
+      "Chin Swee": detail("Chin Swee Cave Temples", "Temple complex on the Genting cable car route with mountain views and statues.", "45-60 minutes", "Free; cable car ticket required to reach stop", "Verify access hours", "Get off at Chin Swee Station, explore efficiently, then continue back down.", "Chin Swee Cave Temples Genting"),
+      "Batu Caves": detail("Batu Caves", "Iconic limestone cave temple with rainbow stairs and a huge golden Murugan statue.", "60-90 minutes", "Main temple area generally free; some caves ticketed", "Verify 2026 opening hours", "Dress respectfully, watch your belongings, and prepare for steep stairs.", "Batu Caves Malaysia"),
+      "Petronas Twin Towers": detail("Petronas Twin Towers", "Kuala Lumpur's landmark twin skyscrapers beside KLCC Park.", "45-90 minutes", "Exterior free; tower visit ticketed", "Tower deck hours/tickets vary", "Exterior photo ops are easiest from KLCC Park and nearby plazas.", "Petronas Twin Towers Kuala Lumpur"),
+      "Petronas Towers": detail("Petronas Twin Towers", "Kuala Lumpur's landmark twin skyscrapers beside KLCC Park.", "45-90 minutes", "Exterior free; tower visit ticketed", "Tower deck hours/tickets vary", "Come back at night for stronger skyline photos if the bus timing allows.", "Petronas Twin Towers Kuala Lumpur"),
+      "KLCC Park": detail("KLCC Park", "Urban park directly below the Petronas Twin Towers, good for skyline photos.", "30-45 minutes", "Free", "Outdoor park hours vary", "Use this for daytime photos and a quick breather after lunch.", "KLCC Park Kuala Lumpur"),
+      "Saloma Link Bridge": detail("Saloma Link Bridge", "Modern pedestrian bridge with great nighttime views toward KLCC.", "20-40 minutes", "Free", "Outdoor access; verify closures", "Best after sunset when the bridge lighting is on.", "Saloma Link Bridge Kuala Lumpur"),
+      "Chinatown Kuala Lumpur": detail("Chinatown Kuala Lumpur", "Historic market district around Petaling Street, temples, murals, and old shophouses.", "2-4 hours for the walking loop", "Free to explore; shopping/food extra", "Shop and temple hours vary", "Wear comfortable shoes and keep the route flexible if heat or rain hits.", "Chinatown Kuala Lumpur"),
+      "Sri Maha Mariamman Temple": detail("Sri Maha Mariamman Temple", "Colorful Hindu temple near KL Chinatown and Pasar Seni.", "15-30 minutes", "Usually free/donation; dress respectfully", "Verify visiting hours", "Remove shoes where required and avoid interrupting worshippers.", "Sri Maha Mariamman Temple Kuala Lumpur"),
+      "Kwai Chai Hong": detail("Kwai Chai Hong", "Restored lane with murals and heritage-style photo spots near Petaling Street.", "20-35 minutes", "Free", "Access hours may vary", "Pair with nearby cafes or Central Market if it rains.", "Kwai Chai Hong Kuala Lumpur"),
+      "Central Market": detail("Central Market Kuala Lumpur", "Indoor heritage market for crafts, souvenirs, and air-conditioned browsing.", "30-60 minutes", "Free to enter; shopping varies", "Shop hours vary", "Good rainy-day fallback and souvenir stop in the Chinatown loop.", "Central Market Kuala Lumpur"),
+      "KL Gallery": detail("KL City Gallery", "Small gallery and photo stop near Merdeka Square, known for the I Love KL sign.", "20-45 minutes", "Verify entry pricing", "Verify 2026 hours", "A compact stop before River of Life and Merdeka Square.", "KL City Gallery Kuala Lumpur"),
+      "River of Life": detail("River of Life", "Revitalized riverfront area near Masjid Jamek with city views and evening lighting.", "20-40 minutes", "Free", "Outdoor access; verify", "Looks better around golden hour or night, but fit it where the walking loop allows.", "River of Life Kuala Lumpur"),
+      "Independence Square": detail("Merdeka Square", "Historic square near Sultan Abdul Samad Building and KL's colonial civic landmarks.", "30-45 minutes", "Free", "Outdoor access; verify event closures", "This area is photo-heavy, so keep an eye on time before dinner and the bus.", "Merdeka Square Kuala Lumpur"),
+      "Merdeka Square": detail("Merdeka Square", "Historic square near Sultan Abdul Samad Building and KL's colonial civic landmarks.", "30-45 minutes", "Free", "Outdoor access; verify event closures", "Stand back near the field for wide architecture shots.", "Merdeka Square Kuala Lumpur"),
+      "Mydin Sinar Kota": detail("Mydin Sinar Kota", "Budget department store stop near the Chinatown/Masjid Jamek area.", "30-45 minutes", "Shopping varies", "Store hours vary", "Use this as a rest, restroom, and budget shopping buffer.", "Mydin Sinar Kota Kuala Lumpur"),
+      "Jalan Alor": detail("Jalan Alor Food Street", "Bukit Bintang street food zone popular for dinner, snacks, and desserts.", "45-75 minutes", "MYR 15-60 depending on order", "Evening is best; stall hours vary", "Keep dinner efficient so you can walk back to Berjaya Times Square for the bus.", "Jalan Alor Food Street Kuala Lumpur"),
+      "Papa Kanafa": detail("Papa Kanafa", "Dessert stop around Jalan Alor/Bukit Bintang known for kanafeh-style sweets.", "10-20 minutes", "Dessert cost varies", "Verify branch and hours", "Treat this as optional if queues or bus timing get tight.", "Papa Kanafa Kuala Lumpur"),
+      "Fort Canning Tree Tunnel": detail("Fort Canning Tree Tunnel", "Photogenic spiral stairwell framed by greenery inside Fort Canning Park.", "30-45 minutes", "Free", "Outdoor park access; verify maintenance closures", "Go early if possible because queues form for the classic upward photo.", "Fort Canning Tree Tunnel Singapore"),
+      "Chinatown Singapore": detail("Chinatown Singapore", "Heritage district with temples, shophouses, street murals, and food options.", "45-90 minutes", "Free to explore", "Shop/temple hours vary", "Great pairing with Maxwell Food Centre and MRT access.", "Chinatown Singapore"),
+      "Maxwell Food Centre": detail("Maxwell Food Centre", "Popular hawker centre near Chinatown with local breakfast and lunch options.", "45-60 minutes", "SGD 5-15", "Stall hours vary", "Arrive before peak lunch if you want shorter queues.", "Maxwell Food Centre Singapore"),
+      "Little India": detail("Little India", "Colorful cultural district with temples, murals, markets, and food.", "45-75 minutes", "Free to explore", "Shop/temple hours vary", "Use MRT or bus from Chinatown depending on heat and energy.", "Little India Singapore"),
+      "Haji Lane": detail("Haji Lane", "Narrow lane in Kampong Glam known for murals, boutiques, and cafes.", "30-45 minutes", "Free to explore", "Shop hours vary", "Best for quick photos and a cafe stop before or after Sultan Mosque.", "Haji Lane Singapore"),
+      "Sultan Mosque": detail("Sultan Mosque", "Major mosque and landmark of Kampong Glam with a golden dome.", "20-40 minutes", "Free/donation; modest dress required", "Visitor hours vary; verify", "Respect prayer times and dress modestly if entering.", "Sultan Mosque Singapore"),
+      "Arab Street": detail("Arab Street", "Kampong Glam street known for textiles, cafes, and views toward Sultan Mosque.", "20-40 minutes", "Free to explore", "Shop hours vary", "Good short walking connector between Haji Lane and Sultan Mosque.", "Arab Street Singapore"),
+      "Kampong Glam": detail("Kampong Glam", "Historic Malay-Arab district with murals, cafes, shops, and Sultan Mosque.", "60-90 minutes", "Free to explore", "Shop and restaurant hours vary", "Keep it relaxed because August 9 follows an overnight KL bus.", "Kampong Glam Singapore"),
+      "Sentosa": detail("Sentosa", "Resort island with attractions, beaches, and evening entertainment.", "2-5 hours", "Island and attraction costs vary", "Attraction hours vary", "On National Day, go only if tickets are booked and energy is still good.", "Sentosa Singapore"),
+      "Universal Studios Singapore": detail("Universal Studios Singapore", "Major Sentosa theme park with movie-themed rides, shows, and photo spots.", "3-7 hours; short evening visit only if ticketed", "Ticketed; verify 2026 pricing and operating hours", "Operating hours vary by date; verify before booking", "Best as a priority Sentosa choice, not something to squeeze in with every other Sentosa attraction after an overnight KL bus.", "Universal Studios Singapore Sentosa"),
+      "Skyline Luge": detail("Skyline Luge Singapore", "Outdoor luge and skyride attraction on Sentosa.", "60-90 minutes", "Ticketed; verify 2026 pricing", "Verify 2026 operating hours", "Book ahead on public-holiday weekend and expect queues.", "Skyline Luge Singapore"),
+      "S.E.A. Aquarium": detail("S.E.A. Aquarium / Singapore Oceanarium", "Large marine attraction on Sentosa; naming and operations should be verified for 2026.", "90-120 minutes", "Ticketed; verify 2026 pricing", "Verify 2026 hours", "Book timed tickets if going on National Day weekend.", "S.E.A. Aquarium Singapore Oceanarium Sentosa"),
+      "Singapore Oceanarium": detail("S.E.A. Aquarium / Singapore Oceanarium", "Large marine attraction on Sentosa; naming and operations should be verified for 2026.", "90-120 minutes", "Ticketed; verify 2026 pricing", "Verify 2026 hours", "Book timed tickets if going on National Day weekend.", "S.E.A. Aquarium Singapore Oceanarium Sentosa"),
+      "Harry Potter": detail("Harry Potter: Visions of Magic", "Immersive Harry Potter-themed attraction; availability and venue should be verified for 2026.", "60-90 minutes", "Ticketed; verify 2026 availability", "Verify current schedule", "Treat as booked-only because special exhibitions can sell out or end.", "Harry Potter Visions of Magic Singapore"),
+      "Sensoryscape": detail("Sentosa Sensoryscape", "Outdoor immersive walkway experience on Sentosa.", "30-45 minutes", "Free outdoor area; verify", "Evening lighting is best; verify hours", "Useful as a lower-cost Sentosa option if ticketed attractions are too much.", "Sentosa Sensoryscape Singapore"),
+      "Singapore Zoo": detail("Singapore Zoo", "Large open-concept wildlife park in Mandai.", "3-4 hours", "Ticketed; verify 2026 pricing", "Usually daytime hours; verify", "Go early on the observed holiday and book tickets ahead to reduce friction.", "Singapore Zoo"),
+      "Mustafa Centre": detail("Mustafa Centre", "Huge Little India department store popular for pasalubong, snacks, toiletries, and budget finds.", "90-120 minutes", "Shopping varies", "Hours can change; verify before late visit", "Crowds can be intense. Set a budget and a meeting point.", "Mustafa Centre Singapore"),
+      "Lucky Plaza": detail("Lucky Plaza", "Orchard Road mall popular for Filipino stores, budget finds, and snacks.", "45-75 minutes", "Shopping varies", "Shop hours vary", "Good chocolate/pasalubong stop before Bugis if you still have bag space.", "Lucky Plaza Singapore"),
+      "Valu$ Store": detail("Valu$ Store", "Discount store chain for snacks, chocolates, toiletries, and small pasalubong.", "20-40 minutes", "Shopping varies", "Branch hours vary", "Check expiry dates and luggage weight before buying lots of chocolates.", "Valu$ Store Lucky Plaza Singapore"),
+      "Jewel Changi Airport": detail("Jewel Changi Airport", "Airport mall connected to Changi, famous for the Rain Vortex waterfall.", "90-150 minutes", "Free to enter; attractions and food extra", "Mall/attraction hours vary", "Go before T4 check-in, but leave enough time to transfer to Terminal 4.", "Jewel Changi Airport Singapore"),
+      "Rain Vortex": detail("HSBC Rain Vortex", "Tall indoor waterfall centerpiece inside Jewel Changi Airport.", "20-40 minutes", "Free viewing", "Light show schedule varies; verify", "Use it as your final Singapore photo stop before heading to T4.", "Rain Vortex Jewel Changi Airport"),
+      "National Day": detail("Singapore National Day", "Singapore's national celebration day with events, crowd controls, and transport changes.", "All day awareness", "Costs vary; ticketed events separate", "Event schedules vary", "Avoid Kallang/National Stadium unless ticketed. Expect crowds and Grab surge pricing.", "Singapore National Day 2026")
+    };
+
+    const dailyRoutes = {
+      day1: {
+        label: "Day 1 Singapore Icons",
+        travelMode: "transit",
+        stops: [
+          { order: 1, time: "1:30 AM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "walk", note: "Hotel base near Bras Basah/Bugis." },
+          { order: 2, time: "9:15 AM", name: "National Museum of Singapore", lat: 1.2966, lng: 103.8485, modeToNext: "walk", note: "Start near hotel with an indoor/AC stop." },
+          { order: 3, time: "10:15 AM", name: "CHIJMES", lat: 1.2951, lng: 103.8520, modeToNext: "walk", note: "Heritage courtyard." },
+          { order: 4, time: "10:45 AM", name: "National Gallery Singapore", lat: 1.2906, lng: 103.8519, modeToNext: "walk", note: "Civic District anchor." },
+          { order: 5, time: "11:45 AM", name: "Old Hill Street Police Station", lat: 1.2905, lng: 103.8486, modeToNext: "walk / short MRT", note: "Rainbow facade photo stop." },
+          { order: 6, time: "12:15 PM", name: "Ya Kun Kaya Toast Raffles Place", lat: 1.2848, lng: 103.8517, modeToNext: "walk", note: "Late breakfast/light lunch." },
+          { order: 7, time: "1:00 PM", name: "Merlion Park", lat: 1.2868, lng: 103.8545, modeToNext: "walk / MRT", note: "Classic Marina Bay photos." },
+          { order: 8, time: "1:45 PM", name: "Lau Pa Sat", lat: 1.2806, lng: 103.8504, modeToNext: "MRT/train", note: "Snack/rest buffer." },
+          { order: 9, time: "3:00 PM", name: "Flower Dome / Cloud Forest", lat: 1.2816, lng: 103.8636, modeToNext: "walk", note: "Indoor conservatories during afternoon heat." },
+          { order: 10, time: "5:15 PM", name: "Marina Bay Sands", lat: 1.2834, lng: 103.8607, modeToNext: "walk / short taxi", note: "MBS promenade and overpass." },
+          { order: 11, time: "6:15 PM", name: "Marina Barrage", lat: 1.2799, lng: 103.8712, modeToNext: "taxi/Grab", note: "Optional sunset stop." },
+          { order: 12, time: "7:15 PM", name: "Lau Pa Sat dinner", lat: 1.2806, lng: 103.8504, modeToNext: "MRT/train / taxi", note: "Dinner before light show." },
+          { order: 13, time: "8:15 PM", name: "Supertree Grove / Garden Rhapsody", lat: 1.2819, lng: 103.8636, modeToNext: "taxi/Grab", note: "Evening light show." },
+          { order: 14, time: "9:15 PM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "taxi/Grab", note: "Shower, repack, and KL bus bag." },
+          { order: 15, time: "11:15 PM", name: "Grantral Mall @ Tai Seng bus pickup", lat: 1.3357, lng: 103.8886, modeToNext: "long-distance bus", note: "Pickup at/near Grantral Mall @ MacPherson, 601 MacPherson Road. Verify exact bus bay." }
+        ]
+      },
+      day2: {
+        label: "Day 2 Kuala Lumpur",
+        travelMode: "driving",
+        stops: [
+          { order: 1, time: "12:30 AM", name: "Grantral Mall @ Tai Seng / Singapore bus pickup", lat: 1.3357, lng: 103.8886, modeToNext: "long-distance bus", note: "Pickup at/near Grantral Mall @ MacPherson, 601 MacPherson Road. Verify exact bus bay." },
+          { order: 2, time: "5:30 AM", name: "Berjaya Times Square Kuala Lumpur", lat: 3.1422, lng: 101.7105, modeToNext: "taxi/Grab", note: "Approximate KL coach drop-off/pickup landmark. Verify final operator point." },
+          { order: 3, time: "7:00 AM", name: "Awana SkyWay / Genting Highlands Cable Car", lat: 3.4022, lng: 101.7809, modeToNext: "cable car / walk", note: "Cable car base for Genting route." },
+          { order: 4, time: "7:30 AM", name: "Chin Swee Cave Temples", lat: 3.4088, lng: 101.7911, modeToNext: "taxi/Grab", note: "Temple stop from cable car route." },
+          { order: 5, time: "10:50 AM", name: "Batu Caves", lat: 3.2379, lng: 101.6840, modeToNext: "taxi/Grab", note: "Rainbow stairs and cave temple." },
+          { order: 6, time: "12:45 PM", name: "Kampung Baru / KL lunch area", lat: 3.1641, lng: 101.7064, modeToNext: "walk / short Grab", note: "Lunch option near KLCC." },
+          { order: 7, time: "1:45 PM", name: "Petronas Twin Towers / KLCC Park", lat: 3.1579, lng: 101.7117, modeToNext: "walk", note: "Daytime tower and park photos." },
+          { order: 8, time: "1:45 PM", name: "Saloma Link Bridge", lat: 3.1614, lng: 101.7072, modeToNext: "taxi/Grab", note: "Bridge viewpoint toward KLCC." },
+          { order: 9, time: "2:45 PM", name: "Chinatown Kuala Lumpur", lat: 3.1442, lng: 101.6977, modeToNext: "walk", note: "Start compact walking loop." },
+          { order: 10, time: "3:20 PM", name: "Sri Maha Mariamman Temple", lat: 3.1437, lng: 101.6969, modeToNext: "walk", note: "Temple near Chinatown." },
+          { order: 11, time: "3:40 PM", name: "Kwai Chai Hong", lat: 3.1418, lng: 101.6971, modeToNext: "walk", note: "Murals and shophouse lane." },
+          { order: 12, time: "4:10 PM", name: "Central Market Kuala Lumpur", lat: 3.1459, lng: 101.6954, modeToNext: "walk", note: "Indoor crafts and souvenir stop." },
+          { order: 13, time: "4:50 PM", name: "KL City Gallery", lat: 3.1486, lng: 101.6936, modeToNext: "walk", note: "Optional quick stop near Merdeka Square." },
+          { order: 14, time: "5:15 PM", name: "River of Life", lat: 3.1482, lng: 101.6964, modeToNext: "walk", note: "Riverfront viewpoint." },
+          { order: 15, time: "5:40 PM", name: "Merdeka Square / Sultan Abdul Samad Building", lat: 3.1494, lng: 101.6941, modeToNext: "walk", note: "Historic square and architecture." },
+          { order: 16, time: "6:20 PM", name: "Mydin Sinar Kota", lat: 3.1460, lng: 101.6968, modeToNext: "taxi/Grab", note: "Budget shopping/rest buffer; skip if behind." },
+          { order: 17, time: "7:05 PM", name: "Petronas Twin Towers / Saloma night photo stop", lat: 3.1579, lng: 101.7117, modeToNext: "taxi/Grab", note: "Optional night-photo return." },
+          { order: 18, time: "7:50 PM", name: "Jalan Alor Food Street", lat: 3.1467, lng: 101.7087, modeToNext: "walk", note: "Dinner and Papa Kanafa option." },
+          { order: 19, time: "8:35 PM", name: "Berjaya Times Square bus buffer", lat: 3.1422, lng: 101.7105, modeToNext: "long-distance bus", note: "Return bus buffer. Verify final operator location." }
+        ]
+      },
+      day3: {
+        label: "Day 3 National Day",
+        travelMode: "transit",
+        stops: [
+          { order: 1, time: "2:30 AM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "walk", note: "Sleep after overnight KL bus." },
+          { order: 2, time: "10:45 AM", name: "Fort Canning Tree Tunnel", lat: 1.2950, lng: 103.8468, modeToNext: "walk", note: "Recovery-morning photo stop." },
+          { order: 3, time: "11:20 AM", name: "Old Hill Street Police Station", lat: 1.2905, lng: 103.8486, modeToNext: "MRT/train or bus", note: "Colorful facade." },
+          { order: 4, time: "12:00 PM", name: "Chinatown Singapore", lat: 1.2836, lng: 103.8435, modeToNext: "walk", note: "Heritage streets." },
+          { order: 5, time: "12:30 PM", name: "Maxwell Food Centre", lat: 1.2803, lng: 103.8448, modeToNext: "MRT/train", note: "Brunch stop." },
+          { order: 6, time: "1:45 PM", name: "Little India", lat: 1.3066, lng: 103.8491, modeToNext: "bus / MRT", note: "Compact culture walk." },
+          { order: 7, time: "2:45 PM", name: "Haji Lane / Sultan Mosque / Arab Street / Kampong Glam", lat: 1.3025, lng: 103.8590, modeToNext: "walk / bus", note: "Nearby cluster with cafes/photos." },
+          { order: 8, time: "4:00 PM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "walk / rest", note: "Reset and check National Day advisories." },
+          { order: 9, time: "5:30 PM", name: "Bugis / Kampong Glam dinner area", lat: 1.3025, lng: 103.8575, modeToNext: "walk / rest", note: "Stay central for National Day crowd flexibility." },
+          { order: 10, time: "9:30 PM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "none", note: "Return before late crowd surge." }
+        ]
+      },
+      day4: {
+        label: "Day 4 Sentosa",
+        travelMode: "transit",
+        stops: [
+          { order: 1, time: "7:30 AM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "MRT/train or Grab", note: "Start early for public-holiday Sentosa crowds." },
+          { order: 2, time: "8:15 AM", name: "HarbourFront / VivoCity", lat: 1.2644, lng: 103.8222, modeToNext: "Sentosa Express / walk", note: "Gateway to Sentosa." },
+          { order: 3, time: "9:15 AM", name: "Universal Studios Singapore", lat: 1.2540, lng: 103.8238, modeToNext: "walk", note: "Main Sentosa anchor; book ahead." },
+          { order: 4, time: "3:30 PM", name: "S.E.A. Aquarium / Singapore Oceanarium", lat: 1.2586, lng: 103.8204, modeToNext: "walk", note: "Indoor afternoon attraction; verify 2026 status." },
+          { order: 5, time: "5:00 PM", name: "Harry Potter: Visions of Magic", lat: 1.2557, lng: 103.8216, modeToNext: "walk / monorail", note: "Optional if still operating and ticketed." },
+          { order: 6, time: "6:15 PM", name: "Sentosa Sensoryscape", lat: 1.2528, lng: 103.8219, modeToNext: "walk / monorail", note: "Evening walk/photo stop." },
+          { order: 7, time: "7:00 PM", name: "Skyline Luge Singapore", lat: 1.2511, lng: 103.8170, modeToNext: "monorail / MRT", note: "Optional if queues and energy allow." },
+          { order: 8, time: "8:15 PM", name: "VivoCity / Resorts World Sentosa dinner", lat: 1.2644, lng: 103.8222, modeToNext: "MRT/train or Grab", note: "Dinner before returning to hotel." },
+          { order: 9, time: "9:30 PM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "none", note: "Repack and rest." }
+        ]
+      },
+      day5: {
+        label: "Day 5 Departure",
+        travelMode: "transit",
+        stops: [
+          { order: 1, time: "11:00 AM", name: "Oxford Hotel Singapore", lat: 1.2991, lng: 103.8497, modeToNext: "MRT/train / taxi", note: "Checkout and airport transfer." },
+          { order: 2, time: "1:00 PM", name: "Jewel Changi Airport / Rain Vortex", lat: 1.3602, lng: 103.9892, modeToNext: "airport transfer", note: "Final photo and early airport meal." },
+          { order: 3, time: "3:10 PM", name: "Singapore Changi Airport Terminal 4", lat: 1.3377, lng: 104.0005, modeToNext: "flight", note: "Check in for Cebu Pacific 5J806." }
+        ]
+      }
+    };
+
+    const directionsUrl = (origin, destination, travelMode = "transit") => {
+      const params = new URLSearchParams({
+        api: "1",
+        origin,
+        destination,
+        travelmode: travelMode
+      });
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    };
+
+    const leg = (fromOrder, toOrder, from, to, mode, travelModeForGoogle, estimatedTime, note, geometry = null) => ({
+      fromOrder,
+      toOrder,
+      from,
+      to,
+      mode,
+      travelModeForGoogle,
+      estimatedTime,
+      routeType: "Approximate traced route",
+      geometry,
+      note,
+      mapsUrl: directionsUrl(from, to, travelModeForGoogle)
+    });
+
+    const dailyRouteLegs = {
+      day1: [
+        leg(1, 2, "Oxford Hotel Singapore", "National Museum of Singapore", "Walk", "walking", "6-10 minutes", "Short walk from the hotel area; use covered paths if raining."),
+        leg(2, 3, "National Museum of Singapore", "CHIJMES Singapore", "Walk", "walking", "10-15 minutes", "Walk through Bras Basah/City Hall toward CHIJMES."),
+        leg(3, 4, "CHIJMES Singapore", "National Gallery Singapore", "Walk", "walking", "8-12 minutes", "Walk via City Hall/Civic District streets."),
+        leg(4, 5, "National Gallery Singapore", "Old Hill Street Police Station", "Walk", "walking", "7-10 minutes", "Walk toward Hill Street; use crossings for the facade photo angle."),
+        leg(5, 6, "Old Hill Street Police Station", "Ya Kun Kaya Toast Raffles Place Singapore", "MRT/train + walk", "transit", "12-18 minutes", "Use MRT/bus or walk if weather is kind; check live route."),
+        leg(6, 7, "Ya Kun Kaya Toast Raffles Place Singapore", "Merlion Park Singapore", "Walk", "walking", "8-12 minutes", "Walk through the Fullerton/Raffles Place waterfront area."),
+        leg(7, 8, "Merlion Park Singapore", "Lau Pa Sat Singapore", "Walk", "walking", "15-20 minutes", "Walk through the CBD; taxi only if rain is heavy."),
+        leg(8, 9, "Lau Pa Sat Singapore", "Flower Dome Gardens by the Bay", "MRT/train + walk", "transit", "20-30 minutes", "Use Downtown/Thomson-East Coast line options depending on live availability."),
+        leg(9, 10, "Flower Dome Gardens by the Bay", "Marina Bay Sands Singapore", "Walk", "walking", "12-18 minutes", "Walk through Gardens by the Bay toward MBS."),
+        leg(10, 11, "Marina Bay Sands Singapore", "Marina Barrage Singapore", "Taxi/Grab", "driving", "8-15 minutes", "Grab/taxi saves time and energy before sunset."),
+        leg(11, 12, "Marina Barrage Singapore", "Lau Pa Sat Singapore", "Taxi/Grab", "driving", "10-18 minutes", "Use Grab/taxi; transit can be slow from Marina Barrage."),
+        leg(12, 13, "Lau Pa Sat Singapore", "Supertree Grove Singapore", "MRT/train + walk", "transit", "20-30 minutes", "Return to Gardens by the Bay for the light show; verify showtime."),
+        leg(13, 14, "Supertree Grove Singapore", "Oxford Hotel Singapore", "Taxi/Grab", "driving", "12-20 minutes", "Grab recommended because you need to shower/repack before the bus."),
+        leg(14, 15, "Oxford Hotel Singapore", "Grantral Mall MacPherson Singapore", "MRT/train or Grab", "transit", "25-35 minutes", "Use Tai Seng MRT or Grab. Verify exact bus bay at Grantral Mall @ MacPherson.")
+      ],
+      day2: [
+        leg(1, 2, "Grantral Mall MacPherson Singapore", "Berjaya Times Square Kuala Lumpur", "Long-distance bus", "driving", "5-6 hours", "Coach timing depends on border queues; verify operator route and pickup bay."),
+        leg(2, 3, "Berjaya Times Square Kuala Lumpur", "Awana SkyWay Genting Highlands", "Grab/taxi", "driving", "60-75 minutes", "Grab/taxi is recommended to protect the tight KL schedule."),
+        leg(3, 4, "Awana SkyWay Genting Highlands", "Chin Swee Cave Temples Genting", "Cable car + walk", "transit", "15-25 minutes", "Use the cable car stop; verify operations and weather."),
+        leg(4, 5, "Chin Swee Cave Temples Genting", "Batu Caves Malaysia", "Grab/taxi", "driving", "70-90 minutes", "Long transfer; traffic varies heavily."),
+        leg(5, 6, "Batu Caves Malaysia", "Kampung Baru Kuala Lumpur", "Grab/taxi", "driving", "25-40 minutes", "Grab/taxi saves time over multiple transit changes."),
+        leg(6, 7, "Kampung Baru Kuala Lumpur", "Petronas Twin Towers Kuala Lumpur", "Walk / short Grab", "walking", "12-20 minutes", "Walk if heat is manageable, otherwise use a short Grab."),
+        leg(7, 8, "Petronas Twin Towers Kuala Lumpur", "Saloma Link Bridge Kuala Lumpur", "Walk", "walking", "8-12 minutes", "Walk through KLCC/Kampung Baru connector area."),
+        leg(8, 9, "Saloma Link Bridge Kuala Lumpur", "Chinatown Kuala Lumpur", "Grab/taxi", "driving", "12-20 minutes", "Use Grab/taxi to start the Chinatown walking loop efficiently."),
+        leg(9, 10, "Chinatown Kuala Lumpur", "Sri Maha Mariamman Temple Kuala Lumpur", "Walk", "walking", "3-6 minutes", "Short walk inside the Chinatown/Pasar Seni area."),
+        leg(10, 11, "Sri Maha Mariamman Temple Kuala Lumpur", "Kwai Chai Hong Kuala Lumpur", "Walk", "walking", "5-8 minutes", "Walk via Petaling Street lanes."),
+        leg(11, 12, "Kwai Chai Hong Kuala Lumpur", "Central Market Kuala Lumpur", "Walk", "walking", "8-12 minutes", "Central Market is the indoor break in this walking loop."),
+        leg(12, 13, "Central Market Kuala Lumpur", "KL City Gallery Kuala Lumpur", "Walk", "walking", "8-12 minutes", "Walk toward Merdeka Square; skip KL Gallery if behind."),
+        leg(13, 14, "KL City Gallery Kuala Lumpur", "River of Life Kuala Lumpur", "Walk", "walking", "8-12 minutes", "Walk via the civic district/riverfront."),
+        leg(14, 15, "River of Life Kuala Lumpur", "Merdeka Square Kuala Lumpur", "Walk", "walking", "6-10 minutes", "Stay in the Merdeka/Sultan Abdul Samad area for photos."),
+        leg(15, 16, "Merdeka Square Kuala Lumpur", "Mydin Sinar Kota Kuala Lumpur", "Walk", "walking", "8-12 minutes", "Use as restroom/snack/buffer stop only if time allows."),
+        leg(16, 17, "Mydin Sinar Kota Kuala Lumpur", "Petronas Twin Towers Kuala Lumpur", "Grab/taxi", "driving", "12-22 minutes", "Optional night-photo return; skip if traffic is bad."),
+        leg(17, 18, "Petronas Twin Towers Kuala Lumpur", "Jalan Alor Food Street Kuala Lumpur", "Grab/taxi", "driving", "12-20 minutes", "Use Grab/taxi to get dinner close to the return bus."),
+        leg(18, 19, "Jalan Alor Food Street Kuala Lumpur", "Berjaya Times Square Kuala Lumpur", "Walk", "walking", "10-15 minutes", "Walk to bus buffer; verify exact coach bay before dinner runs long.")
+      ],
+      day3: [
+        leg(1, 2, "Oxford Hotel Singapore", "Fort Canning Tree Tunnel Singapore", "Walk", "walking", "10-15 minutes", "Keep this gentle after the KL overnight bus."),
+        leg(2, 3, "Fort Canning Tree Tunnel Singapore", "Old Hill Street Police Station Singapore", "Walk", "walking", "10-15 minutes", "Walk downhill toward Hill Street."),
+        leg(3, 4, "Old Hill Street Police Station Singapore", "Chinatown Singapore", "MRT/train or bus", "transit", "12-20 minutes", "Check National Day advisories before moving around central areas."),
+        leg(4, 5, "Chinatown Singapore", "Maxwell Food Centre Singapore", "Walk", "walking", "6-10 minutes", "Short walk for brunch."),
+        leg(5, 6, "Maxwell Food Centre Singapore", "Little India Singapore", "MRT/train", "transit", "20-30 minutes", "Use MRT; avoid event crowd zones unless ticketed."),
+        leg(6, 7, "Little India Singapore", "Kampong Glam Singapore", "Bus / MRT", "transit", "12-20 minutes", "Bus or short transit hop; verify live route."),
+        leg(7, 8, "Kampong Glam Singapore", "Oxford Hotel Singapore", "Walk / bus", "walking", "10-18 minutes", "Return for a reset and National Day advisory check."),
+        leg(8, 9, "Oxford Hotel Singapore", "Bugis Singapore", "Walk", "walking", "6-10 minutes", "Keep dinner central and flexible."),
+        leg(9, 10, "Bugis Singapore", "Oxford Hotel Singapore", "Walk", "walking", "6-10 minutes", "Return before late National Day crowd surge.")
+      ],
+      day4: [
+        leg(1, 2, "Oxford Hotel Singapore", "VivoCity Singapore", "MRT/train or Grab", "transit", "25-35 minutes", "Use MRT to HarbourFront or Grab if tired."),
+        leg(2, 3, "VivoCity Singapore", "Universal Studios Singapore", "Sentosa Express / walk", "transit", "10-20 minutes", "Take Sentosa Express or walk via boardwalk if weather is okay."),
+        leg(3, 4, "Universal Studios Singapore", "S.E.A. Aquarium Singapore Oceanarium Sentosa", "Walk", "walking", "5-10 minutes", "Resorts World attractions are close together."),
+        leg(4, 5, "S.E.A. Aquarium Singapore Oceanarium Sentosa", "Harry Potter Visions of Magic Singapore", "Walk", "walking", "5-10 minutes", "Only if the exhibition is operating and ticketed."),
+        leg(5, 6, "Harry Potter Visions of Magic Singapore", "Sentosa Sensoryscape Singapore", "Walk / monorail", "walking", "10-18 minutes", "Move toward the evening light/photo area."),
+        leg(6, 7, "Sentosa Sensoryscape Singapore", "Skyline Luge Singapore", "Walk / monorail", "walking", "10-18 minutes", "Skip if queues are long or feet are tired."),
+        leg(7, 8, "Skyline Luge Singapore", "VivoCity Singapore", "Monorail / MRT", "transit", "20-30 minutes", "Return via Sentosa Express for dinner and easier hotel transfer."),
+        leg(8, 9, "VivoCity Singapore", "Oxford Hotel Singapore", "MRT/train or Grab", "transit", "25-35 minutes", "Use MRT or Grab depending on fatigue and shopping bags.")
+      ],
+      day5: [
+        leg(1, 2, "Oxford Hotel Singapore", "Jewel Changi Airport Singapore", "MRT/train or taxi", "transit", "35-55 minutes", "Leave the city early; use taxi if luggage is annoying."),
+        leg(2, 3, "Jewel Changi Airport Singapore", "Singapore Changi Airport Terminal 4", "Airport transfer", "transit", "20-30 minutes", "Jewel is not inside T4; leave enough time for transfer and check-in.")
+      ]
+    };
+
+    const specialRouteGeometry = {
+      "day2:1-2": [
+        [1.3357, 103.8886],
+        [1.3390, 103.8725],
+        [1.3510, 103.8480],
+        [1.3865, 103.7740],
+        [1.4310, 103.7580],
+        [1.4820, 103.7360],
+        [1.5550, 103.7060],
+        [1.8750, 103.1300],
+        [2.0440, 102.5680],
+        [2.1896, 102.2501],
+        [2.7297, 101.9381],
+        [3.0350, 101.7060],
+        [3.1422, 101.7105]
+      ],
+      "day2:2-3": [
+        [3.1422, 101.7105],
+        [3.1570, 101.7050],
+        [3.1910, 101.6970],
+        [3.2450, 101.7030],
+        [3.3220, 101.7440],
+        [3.3760, 101.7700],
+        [3.4022, 101.7809]
+      ],
+      "day2:4-5": [
+        [3.4088, 101.7911],
+        [3.3920, 101.7720],
+        [3.3350, 101.7350],
+        [3.2790, 101.6950],
+        [3.2379, 101.6840]
+      ],
+      "day5:1-2": [
+        [1.2991, 103.8497],
+        [1.3070, 103.8620],
+        [1.3180, 103.8930],
+        [1.3350, 103.9350],
+        [1.3540, 103.9860],
+        [1.3602, 103.9892]
+      ]
+    };
+
+    function modeKind(mode) {
+      const lower = String(mode || "").toLowerCase();
+      if (lower.includes("walk")) return "walk";
+      if (lower.includes("grab") || lower.includes("taxi") || lower.includes("driving") || lower.includes("long-distance")) return "driving";
+      return "transit";
+    }
+
+    function tracedCorridor(fromStop, toStop, mode, dayKey, legKey) {
+      const special = specialRouteGeometry[`${dayKey}:${legKey}`];
+      if (special) return special;
+
+      const from = [fromStop.lat, fromStop.lng];
+      const to = [toStop.lat, toStop.lng];
+      const midLat = (from[0] + to[0]) / 2;
+      const midLng = (from[1] + to[1]) / 2;
+      const deltaLat = to[0] - from[0];
+      const deltaLng = to[1] - from[1];
+      const kind = modeKind(mode);
+      const offsetScale = kind === "walk" ? 0.0008 : kind === "driving" ? 0.0045 : 0.0028;
+      const offsetLat = Math.sign(deltaLng || 1) * offsetScale;
+      const offsetLng = -Math.sign(deltaLat || 1) * offsetScale;
+
+      if (kind === "walk") {
+        return [
+          from,
+          [from[0] + deltaLat * .25, from[1] + offsetLng * .35],
+          [midLat + offsetLat * .35, midLng + offsetLng * .35],
+          [from[0] + deltaLat * .75, to[1] - offsetLng * .25],
+          to
+        ];
+      }
+
+      if (kind === "driving") {
+        return [
+          from,
+          [from[0] + deltaLat * .18 + offsetLat, from[1] + deltaLng * .18],
+          [midLat + offsetLat, midLng + offsetLng],
+          [from[0] + deltaLat * .72, from[1] + deltaLng * .72 + offsetLng],
+          to
+        ];
+      }
+
+      return [
+        from,
+        [from[0] + deltaLat * .18, from[1] + deltaLng * .08 + offsetLng],
+        [midLat + offsetLat, midLng + offsetLng],
+        [from[0] + deltaLat * .82, from[1] + deltaLng * .92 - offsetLng],
+        to
+      ];
+    }
+
+    Object.entries(dailyRouteLegs).forEach(([dayKey, legs]) => {
+      const route = dailyRoutes[dayKey];
+      if (!route) return;
+      legs.forEach(routeLeg => {
+        const fromStop = route.stops.find(stop => stop.order === routeLeg.fromOrder);
+        const toStop = route.stops.find(stop => stop.order === routeLeg.toOrder);
+        if (!fromStop || !toStop) return;
+        const key = `${routeLeg.fromOrder}-${routeLeg.toOrder}`;
+        routeLeg.geometry = routeLeg.geometry || tracedCorridor(fromStop, toStop, routeLeg.mode, dayKey, key);
+      });
+    });
+
+    const container = document.getElementById("itinerary");
+    const dayNav = document.getElementById("dayNav");
+    const search = document.getElementById("search");
+    const clear = document.getElementById("clear");
+    const empty = document.getElementById("empty");
+    const detailsModal = document.getElementById("detailsModal");
+    const modalDialog = detailsModal.querySelector(".modal");
+    const modalClose = document.getElementById("modalClose");
+    const modalGallery = document.getElementById("modalGallery");
+    const modalKicker = document.getElementById("modalKicker");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalDuration = document.getElementById("modalDuration");
+    const modalCost = document.getElementById("modalCost");
+    const modalHours = document.getElementById("modalHours");
+    const modalTip = document.getElementById("modalTip");
+    const modalMap = document.getElementById("modalMap");
+    const modalMaps = document.getElementById("modalMaps");
+    const favoriteBtn = document.getElementById("favoriteBtn");
+    const doneBtn = document.getElementById("doneBtn");
+    const favoriteStorageKey = "sg-my-itinerary-favorites";
+    const doneStorageKey = "sg-my-itinerary-done";
+    const routeTabs = document.getElementById("routeTabs");
+    const routeStops = document.getElementById("routeStops");
+    const routeDirections = document.getElementById("routeDirections");
+    const routeMapsLink = document.getElementById("routeMapsLink");
+    const routeEmpty = document.getElementById("routeEmpty");
+    let activeDetailKey = "";
+    let lastFocusedElement = null;
+    let routeMap = null;
+    let routeLayer = null;
+    let activeRouteDay = "day1";
+    let activeSegmentKey = "";
+    let segmentLayers = {};
+
+    function rowClass(plan) {
+      const lower = plan.toLowerCase();
+      if (lower.includes("national day")) return "national";
+      if (lower.includes("optional")) return "optional";
+      if (lower.includes("lights out") || lower.includes("rest")) return "rest";
+      if (lower.includes("verify") || lower.includes("check") || lower.includes("book")) return "highlight";
+      return "";
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function readSavedSet(key) {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    function writeSavedSet(key, value) {
+      localStorage.setItem(key, JSON.stringify([...value]));
+    }
+
+    function toggleSaved(key, title) {
+      const saved = readSavedSet(key);
+      if (saved.has(title)) {
+        saved.delete(title);
+      } else {
+        saved.add(title);
+      }
+      writeSavedSet(key, saved);
+    }
+
+    const detailKeys = Object.keys(placeDetails).sort((a, b) => b.length - a.length);
+
+    function findDetailKey(plan, day) {
+      const lower = plan.toLowerCase();
+      if (lower.includes("chinatown")) {
+        return day.id === "day2" ? "Chinatown Kuala Lumpur" : "Chinatown Singapore";
+      }
+      return detailKeys.find(key => lower.includes(key.toLowerCase())) || "";
+    }
+
+    function normalizeRow(row) {
+      if (Array.isArray(row)) {
+        return {
+          time: row[0],
+          plan: row[1],
+          location: row[2]?.location || "",
+          zone: row[2]?.zone || "",
+          commuteToNext: row[2]?.commuteToNext || "",
+          priority: row[2]?.priority || "",
+          note: row[2]?.note || ""
+        };
+      }
+      return row;
+    }
+
+    function badgeClass(value, prefix) {
+      return `${prefix}-${String(value || "info").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+    }
+
+    function commuteType(value) {
+      const lower = String(value || "").toLowerCase();
+      if (lower.includes("long-distance")) return "Long-distance bus";
+      if (lower.includes("flight")) return "Flight";
+      if (lower.includes("airport")) return "Airport transfer";
+      if (lower.includes("grab")) return "Grab";
+      if (lower.includes("taxi")) return "Taxi";
+      if (lower.includes("mrt") || lower.includes("train")) return "MRT";
+      if (lower.includes("bus")) return "Bus";
+      if (lower.includes("walk")) return "Walk";
+      return value || "Flexible";
+    }
+
+    function updateModalButtons(detail) {
+      const favorites = readSavedSet(favoriteStorageKey);
+      const done = readSavedSet(doneStorageKey);
+      const isFavorite = favorites.has(detail.title);
+      const isDone = done.has(detail.title);
+
+      favoriteBtn.textContent = isFavorite ? "Favorited" : "Add to favorites";
+      favoriteBtn.classList.toggle("active", isFavorite);
+      favoriteBtn.setAttribute("aria-pressed", String(isFavorite));
+
+      doneBtn.textContent = isDone ? "Done" : "Mark as done";
+      doneBtn.classList.toggle("active", isDone);
+      doneBtn.setAttribute("aria-pressed", String(isDone));
+    }
+
+    function openDetails(key) {
+      const detail = placeDetails[key];
+      if (!detail) return;
+
+      activeDetailKey = key;
+      lastFocusedElement = document.activeElement;
+      modalKicker.textContent = key === detail.title ? "Itinerary detail" : `Matched: ${key}`;
+      modalTitle.textContent = detail.title;
+      modalDescription.textContent = detail.description;
+      modalDuration.textContent = detail.duration || "Needs verification";
+      modalCost.textContent = detail.cost || "Needs verification";
+      modalHours.textContent = detail.hours || "Needs verification";
+      modalTip.textContent = detail.tip || "Check details before travel.";
+      modalMaps.href = detail.mapsUrl;
+      modalMap.src = detail.mapEmbedUrl;
+      modalMap.title = `Map preview for ${detail.title}`;
+      modalGallery.innerHTML = detail.photos.map((src, index) => (
+        `<img src="${escapeHtml(src)}" alt="${escapeHtml(detail.title)} photo ${index + 1}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(photoFallback(detail.title))}'">`
+      )).join("");
+
+      updateModalButtons(detail);
+      detailsModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      modalDialog.focus();
+    }
+
+    function closeDetails() {
+      detailsModal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalMap.removeAttribute("src");
+      activeDetailKey = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+      render();
+    }
+
+    function googleDirectionsUrl(stops, travelMode = "transit") {
+      if (!stops || stops.length < 2) return "#";
+      const origin = stops[0].name;
+      const destination = stops[stops.length - 1].name;
+      const middleStops = stops.slice(1, -1).filter((_, index) => index % 2 === 0).slice(0, 8);
+      const params = new URLSearchParams({
+        api: "1",
+        origin,
+        destination,
+        travelmode: travelMode
+      });
+      if (middleStops.length) {
+        params.set("waypoints", middleStops.map(stop => stop.name).join("|"));
+      }
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    function markerIcon(order) {
+      return L.divIcon({
+        className: "",
+        html: `<span class="number-marker">${order}</span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        popupAnchor: [0, -16]
+      });
+    }
+
+    function stopByOrder(stops, order) {
+      return stops.find(stop => stop.order === order);
+    }
+
+    function segmentStyle(active = false, mode = "") {
+      const kind = modeKind(mode);
+      return {
+        color: active ? "#d94c38" : kind === "walk" ? "#2f80ed" : kind === "driving" ? "#9d3159" : "#4f7f38",
+        weight: active ? 7 : 4,
+        opacity: active ? .98 : .78,
+        dashArray: active ? "8 7" : kind === "walk" ? "2 8" : kind === "driving" ? "10 7" : null,
+        lineJoin: "round"
+      };
+    }
+
+    function bearing(from, to) {
+      const startLat = from[0] * Math.PI / 180;
+      const startLng = from[1] * Math.PI / 180;
+      const endLat = to[0] * Math.PI / 180;
+      const endLng = to[1] * Math.PI / 180;
+      const y = Math.sin(endLng - startLng) * Math.cos(endLat);
+      const x = Math.cos(startLat) * Math.sin(endLat) - Math.sin(startLat) * Math.cos(endLat) * Math.cos(endLng - startLng);
+      return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    function addRouteArrows(geometry, mode, layerGroup) {
+      if (!geometry || geometry.length < 2) return;
+      const arrowIndexes = geometry.length > 5 ? [2, Math.floor(geometry.length * .65)] : [Math.floor(geometry.length / 2)];
+      arrowIndexes.forEach(index => {
+        const from = geometry[Math.max(0, index - 1)];
+        const to = geometry[Math.min(geometry.length - 1, index)];
+        const lat = (from[0] + to[0]) / 2;
+        const lng = (from[1] + to[1]) / 2;
+        const angle = bearing(from, to);
+        L.marker([lat, lng], {
+          interactive: false,
+          icon: L.divIcon({
+            className: "",
+            html: `<span class="route-arrow" style="transform: rotate(${angle}deg); color: ${modeKind(mode) === "walk" ? "#2f80ed" : modeKind(mode) === "driving" ? "#9d3159" : "#4f7f38"};">➜</span>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          })
+        }).addTo(layerGroup);
+      });
+    }
+
+    function highlightRouteSegment(key) {
+      activeSegmentKey = key;
+      Object.entries(segmentLayers).forEach(([segmentKey, layer]) => {
+        layer.setStyle(segmentStyle(segmentKey === key, layer.options.routeMode));
+        if (segmentKey === key) {
+          layer.bringToFront();
+        }
+      });
+      routeDirections.querySelectorAll(".leg-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.legKey === key);
+      });
+    }
+
+    function renderRouteTabs() {
+      routeTabs.innerHTML = Object.entries(dailyRoutes).map(([key, route]) => `
+        <button class="route-tab" type="button" role="tab" aria-selected="${key === activeRouteDay}" data-route-day="${escapeHtml(key)}">${escapeHtml(route.label)}</button>
+      `).join("");
+      routeTabs.querySelectorAll(".route-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeRouteDay = tab.dataset.routeDay;
+          renderRouteMap(activeRouteDay);
+        });
+      });
+    }
+
+    function renderRouteMap(dayKey) {
+      const route = dailyRoutes[dayKey];
+      const mapElement = document.getElementById("dailyRouteMap");
+
+      renderRouteTabs();
+      routeStops.innerHTML = "";
+      routeDirections.innerHTML = "";
+      segmentLayers = {};
+      activeSegmentKey = "";
+
+      if (!route || !route.stops.length || typeof L === "undefined") {
+        routeEmpty.style.display = "block";
+        routeMapsLink.href = "#";
+        routeMapsLink.setAttribute("aria-disabled", "true");
+        mapElement.innerHTML = "<div class='empty route-empty'>Map could not load. Check internet connection for Leaflet/OpenStreetMap tiles.</div>";
+        return;
+      }
+
+      routeEmpty.style.display = "none";
+      routeMapsLink.href = googleDirectionsUrl(route.stops, route.travelMode);
+      routeMapsLink.removeAttribute("aria-disabled");
+
+      if (!routeMap) {
+        routeMap = L.map("dailyRouteMap", { scrollWheelZoom: false });
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(routeMap);
+      }
+
+      if (routeLayer) {
+        routeLayer.remove();
+      }
+      routeLayer = L.layerGroup().addTo(routeMap);
+
+      const legs = dailyRouteLegs[dayKey] || [];
+      const tracedPoints = legs.flatMap(routeLeg => routeLeg.geometry || []);
+      const points = tracedPoints.length ? tracedPoints : route.stops.map(stop => [stop.lat, stop.lng]);
+
+      legs.forEach(routeLeg => {
+        const fromStop = stopByOrder(route.stops, routeLeg.fromOrder);
+        const toStop = stopByOrder(route.stops, routeLeg.toOrder);
+        if (!fromStop || !toStop) return;
+        const key = `${routeLeg.fromOrder}-${routeLeg.toOrder}`;
+        const geometry = routeLeg.geometry || tracedCorridor(fromStop, toStop, routeLeg.mode, dayKey, key);
+        const segment = L.polyline(geometry, {
+          ...segmentStyle(false, routeLeg.mode),
+          routeMode: routeLeg.mode
+        })
+          .addTo(routeLayer)
+          .bindPopup(`
+            <strong>Leg ${escapeHtml(routeLeg.fromOrder)} → ${escapeHtml(routeLeg.toOrder)}</strong>
+            <span>${escapeHtml(routeLeg.from)} to ${escapeHtml(routeLeg.to)}</span><br>
+            <span>${escapeHtml(routeLeg.mode)} · ${escapeHtml(routeLeg.estimatedTime)}</span><br>
+            <span>${escapeHtml(routeLeg.routeType)}</span><br>
+            <a href="${escapeHtml(routeLeg.mapsUrl)}" target="_blank" rel="noopener">Open this leg in Google Maps</a>
+          `);
+        segment.on("click", () => highlightRouteSegment(key));
+        segmentLayers[key] = segment;
+        addRouteArrows(geometry, routeLeg.mode, routeLayer);
+      });
+
+      route.stops.forEach(stop => {
+        const popup = `
+          <strong>${escapeHtml(stop.order)}. ${escapeHtml(stop.name)}</strong>
+          <span>${escapeHtml(stop.time)} · ${escapeHtml(stop.note)}</span><br>
+          <span>Next: ${escapeHtml(stop.modeToNext)}</span><br>
+          <a href="${escapeHtml(maps(stop.name))}" target="_blank" rel="noopener">Open in Google Maps</a>
+        `;
+        L.marker([stop.lat, stop.lng], { icon: markerIcon(stop.order) })
+          .addTo(routeLayer)
+          .bindPopup(popup);
+      });
+
+      routeStops.innerHTML = route.stops.map(stop => `
+        <li>
+          <span class="route-stop-name">${escapeHtml(stop.order)}. ${escapeHtml(stop.name)}</span>
+          <span class="route-stop-meta">${escapeHtml(stop.time)} · ${escapeHtml(stop.note)}</span>
+          <span class="route-mode">Next: ${escapeHtml(stop.modeToNext)}</span>
+        </li>
+      `).join("");
+
+      routeDirections.innerHTML = legs.map((routeLeg, index) => {
+        const key = `${routeLeg.fromOrder}-${routeLeg.toOrder}`;
+        return `
+          <div class="leg-card" role="button" tabindex="0" data-leg-key="${escapeHtml(key)}">
+            <strong>Leg ${index + 1} · ${escapeHtml(routeLeg.fromOrder)} → ${escapeHtml(routeLeg.toOrder)}</strong>
+            <span class="leg-route">${escapeHtml(routeLeg.from)} to ${escapeHtml(routeLeg.to)}</span>
+            <span class="leg-meta">
+              <span class="badge ${badgeClass(routeLeg.mode, "commute")}">Mode: ${escapeHtml(routeLeg.mode)}</span>
+              <span class="badge">Est: ${escapeHtml(routeLeg.estimatedTime)}</span>
+              <span class="badge">Route type: ${escapeHtml(routeLeg.routeType)}</span>
+            </span>
+            <span class="leg-note">${escapeHtml(routeLeg.note)}</span>
+            <a class="modal-action leg-map-link" href="${escapeHtml(routeLeg.mapsUrl)}" target="_blank" rel="noopener">Open this leg in Google Maps</a>
+          </div>
+        `;
+      }).join("");
+
+      routeDirections.querySelectorAll(".leg-card").forEach(card => {
+        card.addEventListener("click", event => {
+          if (event.target.closest("a")) return;
+          const key = card.dataset.legKey;
+          highlightRouteSegment(key);
+          const layer = segmentLayers[key];
+          if (layer) {
+            routeMap.fitBounds(layer.getBounds(), { padding: [64, 64], maxZoom: 15 });
+            layer.openPopup();
+          }
+        });
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            card.click();
+          }
+        });
+      });
+
+      if (legs.length) {
+        highlightRouteSegment(`${legs[0].fromOrder}-${legs[0].toOrder}`);
+      }
+
+      routeMap.fitBounds(points, { padding: [32, 32], maxZoom: dayKey === "day2" || dayKey === "day5" ? 8 : 13 });
+      setTimeout(() => routeMap.invalidateSize(), 80);
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      container.innerHTML = "";
+      dayNav.innerHTML = "";
+      let visibleCount = 0;
+
+      days.forEach(day => {
+        const nav = document.createElement("a");
+        nav.href = `#${day.id}`;
+        nav.textContent = day.title.replace(/, 2026|2026 /g, "");
+        dayNav.appendChild(nav);
+
+        const filteredRows = day.rows.map(normalizeRow).filter(row => {
+          const text = `${day.title} ${row.time} ${row.plan} ${row.location} ${row.zone} ${row.commuteToNext} ${row.priority} ${row.note}`.toLowerCase();
+          return !query || text.includes(query);
+        });
+        if (!filteredRows.length) return;
+        visibleCount += filteredRows.length;
+
+        const section = document.createElement("section");
+        section.className = "day-card";
+        section.id = day.id;
+        const tbody = filteredRows.map(row => {
+          const { time, plan, location, zone, commuteToNext, priority, note } = row;
+          const detailKey = findDetailKey(plan, day);
+          const detail = detailKey ? placeDetails[detailKey] : null;
+          const savedDone = detail ? readSavedSet(doneStorageKey).has(detail.title) : false;
+          const savedFavorite = detail ? readSavedSet(favoriteStorageKey).has(detail.title) : false;
+          const commuteBadge = commuteType(commuteToNext);
+          const pills = [
+            savedFavorite ? `<span class="mini-pill">Favorite</span>` : "",
+            savedDone ? `<span class="mini-pill done-pill">Done</span>` : ""
+          ].join("");
+          const meta = [
+            priority ? `<span class="badge ${badgeClass(priority, "priority")}">${escapeHtml(priority)}</span>` : "",
+            commuteBadge ? `<span class="badge ${badgeClass(commuteBadge, "commute")}">${escapeHtml(commuteBadge)}</span>` : "",
+            zone ? `<span class="badge">${escapeHtml(zone)}</span>` : ""
+          ].join("");
+          return `
+          <tr class="${rowClass(plan)} ${detail ? "clickable" : ""}" ${detail ? `data-detail-key="${escapeHtml(detailKey)}" tabindex="0" aria-label="Open details for ${escapeHtml(detail.title)}"` : ""}>
+            <td class="time">${escapeHtml(time)}</td>
+            <td>
+              <div class="plan-cell">
+                <div>
+                  <span class="plan-text ${savedDone ? "done" : ""}">${escapeHtml(plan)}</span>
+                  ${meta ? `<div class="item-meta">${meta}</div>` : ""}
+                  ${location ? `<span class="item-note"><strong>Location:</strong> ${escapeHtml(location)}</span>` : ""}
+                  ${commuteToNext ? `<span class="item-note"><strong>Next:</strong> ${escapeHtml(commuteToNext)}</span>` : ""}
+                  ${note ? `<span class="item-note">${escapeHtml(note)}</span>` : ""}
+                  ${pills ? `<div class="state-pills">${pills}</div>` : ""}
+                </div>
+                ${detail ? `<button class="details-btn" type="button" data-detail-key="${escapeHtml(detailKey)}" aria-label="View details for ${escapeHtml(detail.title)}">📍 View details</button>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join("");
+        section.innerHTML = `
+          <div class="day-title">
+            <h2>${escapeHtml(day.title)}</h2>
+            <span class="tag">${escapeHtml(day.tag)}</span>
+          </div>
+          <div class="day-summary">
+            ${day.reality ? `<span class="reality-label">${escapeHtml(day.reality)}</span>` : ""}
+            ${day.strategy ? `<div><strong>Route efficiency:</strong> ${escapeHtml(day.strategy)}</div>` : ""}
+            ${day.photoNote ? `<div><strong>Best photo timing:</strong> ${escapeHtml(day.photoNote)}</div>` : ""}
+            ${day.commuteNotes ? `<details class="commute-details"><summary>Commute notes</summary><p>${escapeHtml(day.commuteNotes)}</p></details>` : ""}
+          </div>
+          <table>
+            <thead><tr><th>Time</th><th>Plan</th></tr></thead>
+            <tbody>${tbody}</tbody>
+          </table>
+        `;
+        container.appendChild(section);
+      });
+
+      empty.style.display = visibleCount ? "none" : "block";
+
+      container.querySelectorAll("tr[data-detail-key]").forEach(element => {
+        element.addEventListener("click", event => {
+          openDetails(element.dataset.detailKey);
+        });
+        element.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openDetails(element.dataset.detailKey);
+          }
+        });
+      });
+      container.querySelectorAll(".details-btn").forEach(button => {
+        button.addEventListener("click", event => {
+          event.stopPropagation();
+          openDetails(button.dataset.detailKey);
+        });
+      });
+    }
+
+    search.addEventListener("input", render);
+    clear.addEventListener("click", () => {
+      search.value = "";
+      render();
+    });
+    modalClose.addEventListener("click", closeDetails);
+    detailsModal.addEventListener("click", event => {
+      if (event.target === detailsModal) closeDetails();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && detailsModal.classList.contains("open")) {
+        closeDetails();
+      }
+    });
+    favoriteBtn.addEventListener("click", () => {
+      const detail = placeDetails[activeDetailKey];
+      if (!detail) return;
+      toggleSaved(favoriteStorageKey, detail.title);
+      updateModalButtons(detail);
+    });
+    doneBtn.addEventListener("click", () => {
+      const detail = placeDetails[activeDetailKey];
+      if (!detail) return;
+      toggleSaved(doneStorageKey, detail.title);
+      updateModalButtons(detail);
+    });
+    render();
+    renderRouteMap(activeRouteDay);
+  </script>
+</body>
+</html>
